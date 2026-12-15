@@ -1,0 +1,101 @@
+#host-studio,#host-studio-nav{display:none}
+@media(min-width:1000px){
+#host-studio-nav{display:block}
+#host-studio:not([hidden]){display:block}
+.studio-heading h2{margin:0}
+.studio-heading p{color:#687463;margin:6px 0 20px}
+.studio-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+.studio-canvas,.studio-preview{min-width:0}
+.studio-preview{background:#fff;border:1px solid #dfe5da;border-radius:14px;padding:14px;position:sticky;top:12px}
+.studio-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+.studio-toolbar button,.studio-edit,.studio-cancel{background:#fff;border:1px solid #d9ddd1;border-radius:8px;padding:7px 10px;color:#355b3b}
+.studio-toolbar button[aria-pressed=true]{background:#355b3b;color:white}
+.studio-views{justify-content:flex-start;margin-top:12px}
+.studio-block{background:#fff;border:1px solid #dfe5da;border-radius:14px;padding:20px;margin-bottom:14px;overflow-wrap:anywhere}
+.studio-block-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.studio-block-head h3{margin:0!important;font-size:17px}
+.studio-block-head small{color:#687463}
+.studio-cover{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+.studio-cover img,.studio-placeholder{width:100%;height:170px;object-fit:cover;border-radius:10px}
+.studio-placeholder{display:grid;place-items:center;background:#eef2e8;color:#687463}
+.studio-cover img:first-child{grid-row:span 2;height:348px}
+.studio-cover:has(img:only-child) img{height:240px;grid-column:1/-1}
+.studio-photo-row{display:flex;gap:8px;flex-wrap:wrap}
+.studio-photo-row img{width:100px;height:80px;object-fit:cover;border-radius:7px}
+.studio-block h2{margin:6px 0}
+.studio-block p{white-space:pre-wrap}
+.studio-edit-area{border-top:1px solid #e0e5da;margin-top:12px;padding-top:8px}
+.studio-actions{display:flex;gap:8px;align-items:center;margin-top:15px;flex-wrap:wrap}
+.studio-actions .primary{padding:8px 14px}
+.studio-map{height:130px;background:#e5eadb;position:relative;border-radius:10px;overflow:hidden;cursor:crosshair}
+.studio-map svg{width:100%;height:100%}
+.studio-map b{position:absolute;transform:translate(-50%,-50%);color:#355b3b;font-size:24px}
+.studio-dish{border-top:1px solid #e6e8df;padding:10px 0}
+.studio-dish input,.studio-dish textarea{display:block;width:100%;padding:9px;border:1px solid #d9ddd1;border-radius:8px;margin:6px 0}
+.studio-block input[type=file]{max-width:100%}
+#studio-frame-wrap{overflow:hidden;position:relative;background:#f4f5ef;border:1px solid #e0e5da;border-radius:10px;width:100%;}
+#studio-frame{display:block;border:0;transform-origin:top left;background:white;pointer-events:none}
+.studio-preview .host-note{margin:10px 0}
+.studio-status{color:#355b3b;font-size:13px}
+.studio-confirm{padding:10px;background:#f0f4eb;border-radius:8px;margin-top:10px}
+.studio-block .host-field{margin:8px 0}
+.studio-preview .studio-scroll{max-height:70vh;overflow:auto}
+}
+
+.studio-pc-tools{margin:8px 0;justify-content:flex-start!important}
+.studio-pc-tools[hidden]{display:none!important}
+#studio-frame-wrap.pc-focus{overflow:auto;max-height:65vh}
+#studio-frame-wrap.pc-focus #studio-frame{pointer-events:auto}
+.studio-preview.studio-expanded{position:fixed!important;inset:24px!important;z-index:9999!important;overflow:auto;padding:20px;box-shadow:0 0 0 100vmax #17251b88}
+.studio-preview.studio-expanded #studio-frame-wrap{max-height:calc(100vh - 205px);margin:auto}
+.studio-preview.studio-expanded .studio-toolbar{max-width:1200px;margin-left:auto;margin-right:auto}
+
+.studio-map{height:230px;overflow:visible;isolation:isolate}
+.studio-map>svg{border-radius:10px;display:block}
+.studio-map-pin{position:absolute;transform:translate(-50%,-50%);width:86px;padding:3px;background:white;border:1px solid #d9ddd1;border-radius:9px;box-shadow:0 3px 10px #0002;cursor:pointer;display:grid;gap:3px;justify-items:center}
+.studio-map-pin img,.studio-map-pin .studio-map-empty{width:78px;height:54px;object-fit:cover;border-radius:5px}
+.studio-map-empty{display:grid;place-items:center;background:#e8ebdf;color:#687463;font-size:11px}
+.studio-map-price{font-size:12px;background:#355b3b;color:white;border-radius:12px;padding:1px 8px}
+.studio-map-pop{position:absolute;z-index:5;right:8px;top:8px;width:min(245px,55%);background:white;border:1px solid #dedfd6;border-radius:12px;padding:10px;box-shadow:0 6px 22px #0003;cursor:default}
+.studio-map-pop.pop-left{right:auto;left:8px}
+.studio-map-pop[hidden]{display:none}
+.studio-map-close{position:absolute;right:5px;top:5px;border:1px solid #ddd;border-radius:50%;background:white;width:28px;height:28px;z-index:1}
+.studio-map-gallery{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}
+.studio-map-gallery img,.studio-map-gallery .studio-map-empty{flex:0 0 85%;width:85%;height:95px;object-fit:cover;border-radius:7px;scroll-snap-align:start}
+.studio-map-copy p{margin:2px 0;font-size:12px;overflow-wrap:anywhere}
+.studio-map-copy strong{overflow-wrap:anywhere}
+.studio-map-detail{border:0;background:none;color:#355b3b;padding:4px 0;cursor:pointer}
+.studio-views{flex-wrap:wrap}
+
+@media(min-width:1000px) and (pointer:fine){
+#hostmanage .host-pc-layout{max-width:none;width:100%;margin:0;padding:24px;grid-template-columns:220px minmax(0,1fr);gap:20px}
+#hostmanage .host-pc-sidebar{width:100%;align-self:start}
+#hostmanage .host-pc-main{width:100%;min-width:0}
+#hostmanage #host-pc-summary,#hostmanage #host-pc-editor{width:100%;max-width:none}
+#host-studio .studio-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#host-studio.studio-wide-grid .studio-layout{grid-template-columns:minmax(290px, .85fr) minmax(0,1.15fr);gap:18px}
+#host-studio.studio-wide-grid #studio-frame-wrap{max-height:76vh}
+}
+.studio-map-pop{right:auto;top:0;left:0;width:min(245px,55%)}
+
+/* Mobile device preview: a fixed virtual screen, not a tall scaled page. */
+#studio-frame-wrap.phone-preview{box-sizing:border-box;position:relative;background:#202421;border:5px solid #202421;border-radius:34px;padding:31px 5px 21px;overflow:hidden!important;max-height:none!important;margin:12px auto 4px;box-shadow:0 0 0 1px #818981,0 8px 20px #18251b20}
+#studio-frame-wrap.phone-preview #studio-frame{border-radius:9px;display:block;pointer-events:auto;position:absolute;left:5px;top:31px;overscroll-behavior:contain}
+.studio-phone-status,.studio-phone-home{display:none;pointer-events:none;user-select:none}
+.phone-preview .studio-phone-status{display:flex;position:absolute;top:7px;left:15px;right:15px;height:20px;align-items:center;justify-content:space-between;color:white;font-size:10px;font-weight:650;line-height:1}
+.studio-phone-island{position:absolute;left:50%;transform:translateX(-50%);width:24%;height:15px;border-radius:20px;background:#080a09}
+.studio-phone-indicators{display:flex;gap:4px;align-items:center}
+.studio-phone-indicators svg{width:34px;height:12px;display:block}
+.phone-preview .studio-phone-home{display:block;position:absolute;bottom:7px;left:32%;right:32%;height:4px;border-radius:9px;background:#e9ece8}
+
+/* Modal save confirmation: the top layer isolates the entire background. */
+dialog.studio-confirm{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 32px);overflow:auto;padding:24px;background:#fff;color:#242b23;border:1px solid #dce2d6;border-radius:16px;box-shadow:0 16px 55px #14271933;font-size:16px;font-weight:650;z-index:9999}
+dialog.studio-confirm::backdrop{background:rgba(24,34,27,.43)}
+dialog.studio-confirm .studio-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+html:has(dialog.studio-confirm[open]){overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable}
+
+/* One continuous scrim around the active editor, including all background gaps. */
+#hostmanage.studio-editing .studio-block.studio-active{position:relative;z-index:10001;border-color:#78917a;box-shadow:0 0 0 200vmax rgba(24,34,27,.32);}
+html:has(dialog.studio-confirm[open]) #hostmanage.studio-editing .studio-block.studio-active{box-shadow:none}
+#hostmanage .studio-edit-notice{padding:9px 12px;margin:0 0 12px;border-radius:8px;background:#eaf1e5;color:#355b3b;font-size:13px;font-weight:650}
+#hostmanage .studio-edit-notice[hidden]{display:none!important}

@@ -1,0 +1,11 @@
+{
+  "name": "xiangjian-yican-prototype",
+  "version": "0.41.0",
+  "private": true,
+  "type": "module",
+  "description": "乡间一餐交互式网页原型（V0.41 迁移基线）",
+  "scripts": {
+    "start": "node server.mjs",
+    "check:js": "node scripts/check-inline-js.mjs"
+  }
+}

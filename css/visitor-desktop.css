@@ -1,0 +1,108 @@
+/* V0.20: desktop-only layout; the existing mobile rules remain unchanged. */
+.desktop-gallery-nav{display:none}
+@media (min-width:1000px){
+  body{background:#faf9f5}
+  nav,.wrap{max-width:1500px;padding-left:32px;padding-right:32px}
+  header#top{position:static;top:auto;z-index:auto}
+  .hero{padding:25px 32px;margin-bottom:18px}
+  .hero h1{font-size:34px}
+.hero h1 br{display:none}
+.hero .search{margin-top:15px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card .picture{height:auto;aspect-ratio: 4/3}
+  .card .picture,.pin-card{transition:box-shadow .18s ease}
+  .card:hover .picture{box-shadow:0 5px 16px #24382325}
+  #maptoggle:checked~main.wrap{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  #maptoggle:checked~main .hero{grid-column:1/-1;grid-row:1}
+  #maptoggle:checked~main .filters{grid-column:1/-1;grid-row:2}
+  #maptoggle:checked~main .sectionhead{grid-column:1/-1;grid-row:3}
+  #maptoggle:checked~main #map{grid-column:1;grid-row:4;position:sticky;top:16px;height:clamp(420px,72vh,760px);margin:0;min-width:0}
+  #maptoggle:checked~main #cards{grid-column:2;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;min-width:0}
+  #maptoggle:checked~main .maphint{grid-column:1/-1;grid-row:5;margin:12px 0 0;text-align:left}
+  #maptoggle:checked~main #previewHint{grid-column:1/-1;grid-row:6}
+  #maptoggle:checked~main .notice{grid-column:1/-1;grid-row:7}
+  #map .pin{width:clamp(86px,8vw,124px)}
+  #map .pin-card{display:block}
+  #map .pin:hover .pin-card{outline:2px solid #355b3b;box-shadow:0 6px 20px #24382340}
+  html:has(.overlay-state[id^="view-map-detail"]:checked){overflow-y:scroll;overscroll-behavior:auto}
+  html:has(.overlay-state[id^="view-map-detail"]:checked) header#top{position:static;top:auto}
+  .panel.map-preview:not(.map-confirm){position:fixed;inset:16px max(32px,calc((100vw - 1500px)/2 + 32px)) 16px auto;top:16px!important;bottom:16px!important;width:calc((min(100vw,1500px) - 88px)/2.18);height:auto;max-height:none;padding:0!important;background:#fff;border:1px solid #d9ddd1;border-radius:20px;box-shadow:0 8px 32px #17251b24;overflow:auto;scrollbar-width:thin;pointer-events:auto;z-index:1000}
+  .panel.map-preview:not(.map-confirm) .map-reveal{display:none}
+  .panel.map-preview:not(.map-confirm) .sheet{width:100%;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+  .panel.map-preview:not(.map-confirm) .preview-top{padding:12px 50px 12px 18px}
+  .panel.map-preview:not(.map-confirm) .preview-scroll{padding:0 18px 24px}
+  .panel.map-preview:not(.map-confirm) .preview-slide{flex-basis:84%}
+  .panel.map-preview:not(.map-confirm) .preview-slide svg{max-height:none;aspect-ratio:16/10}
+  .panel.map-preview:not(.map-confirm) .preview-scroll-hint{display:none}
+  .preview-body h3{font-size:24px}
+.preview-facts h3{font-size:18px}
+  .panel[id^="detail"] .sheet{max-width:920px;padding:28px 32px}
+  .panel[id^="detail"] .swipe-slide{flex-basis:72%}
+  .panel[id^="detail"] .swipe-slide svg{aspect-ratio:16/10}
+  .panel[id^="detail"] .swipe-hint{display:none}
+  .desktop-gallery-nav{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:4px 0 8px}
+  .desktop-gallery-nav .gallery-status{font-size:12px;color:#687463;margin-right:auto}
+  .desktop-gallery-nav button{width:34px;height:34px;border:1px solid #d9ddd1;background:#fff;color:#355b3b;border-radius:50%;font-size:22px;line-height:1;padding:0}
+  .desktop-gallery-nav button:hover{background:#e8ebdf}
+.desktop-gallery-nav button:disabled{opacity:.35;cursor:default}
+  .booking input,.booking select{min-width:0;max-width:100%}
+}
+@media(min-width:1400px){
+ #maptoggle:not(:checked)~main #cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1000px){#view-map-detail1:checked~main #map label[for="view-map-detail1"] .pin-card{outline:3px solid #355b3b}}
+@media(min-width:1000px){#view-map-detail2:checked~main #map label[for="view-map-detail2"] .pin-card{outline:3px solid #355b3b}}
+@media(min-width:1000px){#view-map-detail3:checked~main #map label[for="view-map-detail3"] .pin-card{outline:3px solid #355b3b}}
+@media(min-width:1000px){#view-map-detail4:checked~main #map label[for="view-map-detail4"] .pin-card{outline:3px solid #355b3b}}
+@media(min-width:1000px){#view-map-detail5:checked~main #map label[for="view-map-detail5"] .pin-card{outline:3px solid #355b3b}}
+@media(min-width:1000px){#view-map-detail6:checked~main #map label[for="view-map-detail6"] .pin-card{outline:3px solid #355b3b}}
+
+/* V0.22: desktop map is part of the document flow; pagination is desktop map-only. */
+.desktop-map-pagination{display:none}
+@media(min-width:1000px){
+ #maptoggle:checked~main #map{position:relative;top:auto;bottom:auto;align-self:start;z-index:auto}
+ #maptoggle:checked~main #cards{align-self:start;align-content:start}
+ #maptoggle:checked~main #cards .page-hidden{display:none!important}
+ #maptoggle:checked~main #cards .desktop-map-pagination:not([hidden]){display:flex;grid-column:1/-1;align-items:center;justify-content:center;gap:9px;padding:12px 0 4px;border-top:1px solid #e6e6df}
+ .desktop-map-pagination button{min-width:38px;height:38px;border:1px solid #dedfd6;border-radius:10px;background:#fff;color:#355b3b;padding:0 10px}
+ .desktop-map-pagination button[aria-current=page]{background:#355b3b;color:white;border-color:#355b3b;font-weight:700}
+ .desktop-map-pagination button:disabled{opacity:.4;cursor:default}
+ .desktop-map-pagination .page-summary{font-size:12px;color:#6c7469;margin-right:auto}
+}
+
+/* V0.23: map is an exploration section above the kitchen cards, not a navigation split view. */
+@media(min-width:1000px){
+ #maptoggle:checked~main.wrap{display:block}
+ #maptoggle:checked~main #map{position:relative;inset:auto;width:100%;height:420px;margin:0 0 14px}
+ #maptoggle:checked~main .maphint{text-align:center;margin:0 0 16px}
+ #maptoggle:checked~main #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ #maptoggle:checked~main #cards .desktop-map-pagination:not([hidden]){padding:16px 0;grid-column:1/-1}
+ #maptoggle:checked~main #cards .page-hidden{display:none!important}
+}
+
+/* V0.24: desktop floating detail, movable by its existing top area. */
+@media (min-width:1000px){
+ .panel.map-preview:not(.map-confirm){inset:auto;top:16px!important;bottom:auto!important;right:12px;left:auto;width:clamp(340px,28vw,460px);height:min(760px,calc(100vh - 100px));height:min(760px,calc(100dvh - 100px));max-height:none;}
+ .panel.map-preview:not(.map-confirm).is-positioned{left:var(--drag-x);right:auto;top:var(--drag-y)!important;height:var(--drag-h);}
+ .panel.map-preview:not(.map-confirm) .preview-top{cursor:grab;user-select:none;touch-action:none;}
+ .panel.map-preview:not(.map-confirm) .preview-close{cursor:pointer;}
+ .panel.map-preview:not(.map-confirm).is-dragging .preview-top{cursor:grabbing;}
+ .desktop-drag-hint{font-size:11px;color:#687463;margin-left:8px;white-space:nowrap;}
+}
+@media(max-width:999px){.desktop-drag-hint{display:none}}
+
+/* V0.25: desktop anchored, draggable window; close stays outside scrolling content. */
+.desktop-window-close{display:none}
+@media(min-width:1000px){
+ .panel.map-preview:not(.map-confirm){overflow:visible;}
+ .panel.map-preview:not(.map-confirm) .sheet{height:100%;overflow-y:auto;overflow-x:hidden;border-radius:19px;overscroll-behavior:contain;scrollbar-width:thin;}
+ .panel.map-preview:not(.map-confirm) .preview-top{padding:12px 18px;}
+ .panel.map-preview:not(.map-confirm) .preview-close{display:none;}
+ .desktop-window-close{display:grid;place-items:center;position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;border:1px solid #d9ddd1;background:#fff;color:#242b23;font-size:25px;line-height:1;box-shadow:0 3px 12px #17251b30;z-index:10;cursor:pointer;}
+ .desktop-window-close:hover{background:#e8ebdf;}
+ .panel.map-preview:not(.map-confirm),.panel.map-preview:not(.map-confirm) .sheet,.panel.map-preview:not(.map-confirm) .preview-top,.panel.map-preview:not(.map-confirm) .preview-scroll,.panel.map-preview:not(.map-confirm) .preview-body{cursor:grab;}
+ .panel.map-preview:not(.map-confirm) :is(p,h2,h3,figcaption,.preview-sub,.preview-tags,.preview-price,.preview-facts,.booking){cursor:auto;}
+ .panel.map-preview:not(.map-confirm) :is(input,textarea,select){cursor:auto;}
+ .panel.map-preview:not(.map-confirm) :is(button,label[for],a){cursor:pointer;}
+ .panel.map-preview:not(.map-confirm).is-dragging,.panel.map-preview:not(.map-confirm).is-dragging *{cursor:grabbing!important;user-select:none!important;}
+}
