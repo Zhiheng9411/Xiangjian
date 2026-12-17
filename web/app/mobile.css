@@ -1,0 +1,64 @@
+/* Compact, safe-area-aware layout. Desktop sizing remains in visitor.css. */
+.mobile-nav{display:none}
+@media(max-width:930px){
+  .shell{width:auto;margin-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+  .site-header{padding-top:env(safe-area-inset-top)}
+  .main{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  .header-inner{grid-template-columns:minmax(0,1fr) auto;min-height:auto;column-gap:8px}
+  .header-inner .brand{min-height:52px;display:flex;align-items:center}
+  .header-inner>.main-nav,.header-actions .desktop-header-link{display:none}
+  .header-actions .button-small,.header-actions .info-button{min-height:44px}
+  .header-actions .info-button{display:inline-flex;min-width:44px}
+  .mobile-nav{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+  .mobile-nav a{display:grid;place-items:center;text-align:center;min-height:48px;padding:4px;color:var(--muted);text-underline-offset:6px}
+  .mobile-nav a[aria-current=page]{font-weight:650;color:var(--red);text-decoration:underline}
+  .detail-gallery-stage,.detail-gallery dialog figure{touch-action:pan-y}
+  .detail-gallery dialog[open]{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;margin:auto}
+  .detail-gallery dialog img{max-height:56dvh}
+  .detail-gallery dialog .button-small,.detail-gallery-toolbar .button-small{min-height:44px}
+  .detail-reservation .booking{position:static!important}
+  .detail-reservation .booking-photos a{display:inline-flex;align-items:center;min-height:44px}
+  .detail-reservation .booking-photos ul{gap:0 12px}
+  .view-choice a,.host-page .button-small{min-height:44px}
+  .host-page,.detail-head,.detail-section{overflow-wrap:anywhere}
+}
+@media(max-width:650px){
+  .shell{margin-inline:max(13px,env(safe-area-inset-left)) max(13px,env(safe-area-inset-right))}
+  .header-inner .brand{font-size:22px;letter-spacing:.04em}
+  .mobile-nav a{font-size:14px}
+  .search-controls form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;flex-basis:100%}
+  .search-controls .field-region{grid-column:1/-1;min-width:0}
+  .search-controls .field-query{min-width:0;max-width:none}
+  .search-controls input,.search-controls select,.search-controls button{min-height:44px}
+  .search-controls input,.search-controls select,.detail-reservation input,.detail-reservation select,.host-form input,.host-form textarea,.host-form select,.account-form input{font-size:16px}
+  .view-choice{width:100%}
+  .view-choice a{flex:1}
+  .result-bar .text-link{display:inline-flex;align-items:center;min-height:44px}
+  .card-body p,.card-body h3,.card-body .album-link{overflow-wrap:anywhere}
+  .map-layout .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-meta{gap:8px;flex-wrap:wrap}
+  .detail-head>.text-link,.detail-meta .text-link,.detail-meta button{min-height:44px;display:inline-flex;align-items:center}
+  .detail-gallery-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .detail-gallery-categories .button{white-space:normal;padding-inline:5px;font-size:13px;line-height:1.28}
+  .detail-cover{aspect-ratio:1.60}
+  .detail-gallery-toolbar h2{min-width:0}
+  .detail-reservation .booking{padding:14px}
+  .booking-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .booking-fields>*{min-width:0}
+  .booking-fields input,.booking-fields select{width:100%;min-width:0}
+  .host-fields{grid-template-columns:1fr}
+  .host-upload-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .host-card{padding:13px}
+  .host-upload{padding:8px}
+  .host-upload-picker .photo-placeholder{min-height:72px}
+  .host-pick-label{min-height:44px}
+}
+@media(max-width:360px){
+  .booking-fields{grid-template-columns:1fr}
+  .detail-gallery-categories .button{gap:3px;font-size:12px}
+  .detail-category-missing{font-size:11px}
+}
+@media(max-width:930px) and (max-height:460px) and (orientation:landscape){
+  .detail-gallery dialog img{max-height:44dvh}
+  .detail-gallery dialog .dialog-heading{margin-bottom:5px}
+}

@@ -1,7 +1,9 @@
+const publicIndex=process.env.XJ_PUBLIC_INDEX==='1' && process.env.XJ_DEMO!=='1' && process.env.XJ_FIXTURE_PREVIEW!=='1' && !!process.env.DATABASE_URL && process.env.SITE_URL?.startsWith('https://');
 export default {
   poweredByHeader: false,
-  // This review build contains example kitchens, not verified listings.
+  distDir: process.env.XJ_BUILD_DIR || '.next',
+  serverExternalPackages: ['pg','@electric-sql/pglite','sharp'],
   async headers() {
-    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+    return (publicIndex ? ['/host/:path*','/account/:path*','/trips/:path*','/inbox/:path*','/admin/:path*','/saved/:path*'] : ['/:path*']).map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]}));
   }
 };

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 670">
+<title>乡间暮色｜来屋里坐</title>
+<defs>
+ <radialGradient id="room" cx="71%" cy="54%" r="66%">
+  <stop stop-color="#a68162"/><stop offset=".43" stop-color="#674e42"/><stop offset=".85" stop-color="#342923"/><stop offset="1" stop-color="#2b2521"/>
+ </radialGradient>
+ <radialGradient id="lamp">
+  <stop stop-color="#e7a16d" stop-opacity=".63"/><stop offset=".49" stop-color="#c77852" stop-opacity=".27"/><stop offset="1" stop-color="#b26544" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="outside" x2=".1" y2="1"><stop stop-color="#8d9b84"/><stop offset=".46" stop-color="#84958b"/><stop offset="1" stop-color="#3e594d"/></linearGradient>
+ <linearGradient id="wall" x1="0" y1=".2" x2="1" y2=".8">
+  <stop stop-color="#47372d"/><stop offset=".45" stop-color="#805e48"/><stop offset=".72" stop-color="#8d6d55"/><stop offset="1" stop-color="#5a453b"/>
+ </linearGradient>
+ <linearGradient id="floor" x2=".77" y2=".85"><stop stop-color="#775b48"/><stop offset="1" stop-color="#392b27"/></linearGradient>
+ <linearGradient id="table" x1=".07" y1="0" x2=".8" y2="1">
+  <stop stop-color="#5e4033"/><stop offset=".37" stop-color="#9f654a"/><stop offset=".71" stop-color="#7f4e3c"/><stop offset="1" stop-color="#41302a"/>
+ </linearGradient>
+ <linearGradient id="shade"><stop stop-color="#2b2521"/><stop offset=".15" stop-color="#2b2521" stop-opacity=".98"/><stop offset=".32" stop-color="#2b2521" stop-opacity=".58"/><stop offset=".46" stop-color="#2b2521" stop-opacity=".08"/><stop offset=".61" stop-color="#2b2521" stop-opacity="0"/></linearGradient>
+ <linearGradient id="bottom" x1="0" y1="1" x2=".1" y2="0"><stop stop-color="#2b2521" stop-opacity=".92"/><stop offset=".18" stop-color="#2b2521" stop-opacity=".36"/><stop offset=".43" stop-color="#2b2521" stop-opacity="0"/></linearGradient>
+ <pattern id="grain" width="33" height="29" patternUnits="userSpaceOnUse">
+  <path d="M2 5l2-1m18 5 3-1M9 22l3-1m11 7 4-2M0 15l5-1m27-2-4 1M15 6l1-1m-3 11 2-1" fill="none" stroke="#292321" stroke-width=".8" opacity=".32"/>
+  <path d="M10 9l3 1m19 7-6 1M7 2l8-1m7 20h4" fill="none" stroke="#e6b689" stroke-width=".55" opacity=".23"/>
+ </pattern>
+ <pattern id="hatch" width="9" height="8" patternUnits="userSpaceOnUse">
+  <path d="M-1 8L8-1m-1 10 4-4" stroke="#332922" stroke-width=".65" opacity=".32"/>
+ </pattern>
+ <clipPath id="window"><path d="M789 128q46-12 168-20l26 171-188 15z"/></clipPath>
+</defs>
+<path fill="url(#room)" d="M0 0h1050v670H0z"/>
+<!-- Broad quiet planes at dusk. -->
+<path fill="url(#wall)" d="M385 102Q621 91 1050 47V429L540 464 365 400Z"/>
+<path fill="url(#grain)" d="M376 105Q650 86 1050 48V433L536 474 350 419Z"/>
+<path fill="#775947" d="M377 339q29 21 180 9l493-34v126L442 486z" opacity=".56"/>
+<path fill="#5c463a" d="M354 362q260 33 696-40v31l-521 91-182-23z" opacity=".53"/>
+<path fill="url(#floor)" d="m342 417 177 6 531-50v297H275Z"/>
+<g fill="none" stroke="#8e6d55" stroke-linecap="round" opacity=".39">
+ <path d="m396 664 180-230m-68 233 142-239m-16 237 84-240m58 240 19-243m102 243-29-248m143 239-58-249m-649 189 728-9m-671-39 647-11m-598-22 602-27m-486-9 471-34" stroke-width="1.5"/>
+ <path d="m395 593 98-2m153-159 50-4m32 57 80-5m-293 110 60-3m335 40 71-4m-31-52 30-1"/>
+</g>
+<!-- A cool late-day window and silhouette of village hills. -->
+<path fill="#322825" d="m769 117 204-27 26 200-215 27z"/>
+<g clip-path="url(#window)">
+ <path fill="url(#outside)" d="M768 95h225v225H768z"/>
+ <path fill="#b0aa83" opacity=".61" d="M791 186q96-26 191-41v39l-179 40z"/>
+ <path fill="#78877b" d="m790 229 49-23 28 7 46-23 77 5v105H790Z"/>
+ <path fill="#5e776b" d="m790 238 49-9 25 1 34-12 27 5 48-30 25 25v84H790Z"/>
+ <path fill="#435c55" d="m790 261 42-11 30 2 32 7 43-25 57 8v53H790Z"/>
+ <path fill="#7f8870" d="m801 287 26-25 19 2 23-18 40 11 22 30z"/>
+ <path fill="#444f45" d="m800 282 38-23 31 5 24 26-92 19z"/>
+ <path fill="#828877" d="m807 282 52-11 10 15-36 7z"/>
+ <g fill="none" stroke="#3d554b" stroke-linecap="round">
+   <path d="M965 279q-27-74-24-159m8 80-25-32m22 9 13-27m-13 73 26-25" stroke-width="3.2"/>
+   <path d="M946 216q4-26 18-39m-33 4-13-4m49 28 14-3" stroke-width="1.5"/>
+ </g>
+ <path d="M942 142q-23-27-37-12 14 20 37 12m7 38q14-32 31-22-8 19-31 22m-24 6q-15-15-29-6 12 14 29 6m36 28q14-24 30-19-2 14-30 19m-14 9q-23-23-40-16 14 17 40 16" fill="#485b4f"/>
+</g>
+<path fill="#45332b" d="m872 113 10-1 19 186-11 1zm-86 95 188-20 3 11-189 19z"/>
+<path fill="#9c7a5b" d="m784 301 206-27 17 9-223 33z"/>
+<path fill="#50382f" d="m784 316 224-32-7 9-216 32z"/>
+<g fill="none" stroke="#b19772" stroke-width="1" opacity=".45"><path d="m787 125 172-23m-170 46 11 123m181-78 13 81m-202 39 195-28"/></g>
+<!-- Warm pool cast by the woven lamp and the fire. -->
+<ellipse cx="648" cy="290" rx="279" ry="269" fill="url(#lamp)"/>
+<ellipse cx="565" cy="462" rx="184" ry="146" fill="url(#lamp)" opacity=".45"/>
+<path fill="none" stroke="#362923" stroke-width="3" d="m658 0-3 128"/>
+<path fill="#45312a" d="M625 176q3-41 30-53 25 5 37 43l-2 8-63 9z"/>
+<path fill="#d3915d" d="M629 174q7-33 26-44 23 11 31 41-22 11-57 3z"/>
+<path fill="#edb57d" d="M636 174q7-29 19-44 19 20 26 42-23 7-45 2z"/>
+<path fill="none" stroke="#a36f4b" stroke-width="1.4" d="M640 174q2-27 15-44m-4 46q-1-26 4-46m8 46q2-21-8-46m19 43q-7-26-19-43m-19 16 36 1m-41 9 48 1m-49 9 53-1"/>
+<path fill="#f3c291" d="M628 178q29 4 63-5-5 9-30 11-22 2-33-6z"/>
+<!-- Sooted stove and a single strike of cinnabar under the kettle. -->
+<path fill="#493930" d="M453 405q24-14 148-27l29 30-15 111-174 24Z"/>
+<path fill="#7c6350" d="m455 406 149-31 33 24-151 33z"/>
+<path fill="#624c3e" d="m454 420 32 12 150-32-7 11-145 33-33-11z"/>
+<path fill="url(#hatch)" d="m453 434 31 11 146-31-15 105-171 23z"/>
+<path fill="none" stroke="#af8d66" stroke-width="1.8" opacity=".59" d="m457 454 166-28m-170 67 167-31m-164 61 160-34m-113-40-3 34m65-48-5 37m-29 12-3 34"/>
+<path fill="#392822" d="M480 484q6-23 28-26 25-4 31 13l-1 36-59 15z"/>
+<path fill="#63362c" d="m484 500 4-18q8-17 23-18 20 0 24 11l-2 26-48 12z"/>
+<path fill="#c66346" d="M492 508q-4-13 8-29 3 13 6 12l10-20q10 12 5 29z"/>
+<path fill="#e5a367" d="M504 504q2-14 13-21l-5 17z"/>
+<path fill="#332926" d="M476 393q-14-17 11-30 33-16 81-10 20 2 25 14 2 19-32 29-55 15-85-3z"/>
+<path fill="#635144" d="M476 373q17-17 55-19 47-8 61 12 0 10-29 18-47 14-80 1z"/>
+<path fill="#b08c66" d="M489 372q27-16 64-14 23 1 30 11-10 10-31 12-48 12-63-9z"/>
+<path fill="#b9684d" d="m509 368 13-5 16 2 18-5 17 7-10 4-12-4-15 7-12-4-11 2z"/>
+<path fill="#586650" d="m522 370 16-7 4 2-10 7zm24-2 17-6 2 3-10 5z"/>
+<path fill="none" stroke="#c4966f" stroke-width="1.6" d="m477 377q24 23 78 8 24-5 35-15"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M514 359q22-22 0-45-16-22 11-47 10-8 18-17" stroke="#e4c9a0" stroke-width="4.5" opacity=".55"/>
+ <path d="M532 355q20-18 8-33-18-19 9-43 10-9 11-23" stroke="#f1cd9e" stroke-width="2.9" opacity=".53"/>
+ <path d="M548 353q18-24 10-39-8-16 8-27" stroke="#efc697" stroke-width="2" opacity=".39"/>
+ <path d="m529 306q-6-10 4-20m-26 34q7 15 6 18" stroke="#f1cd9e" stroke-width="1.2" opacity=".55"/>
+</g>
+<!-- Cook in russet work clothes. A narrow edge of light makes the pose legible. -->
+<path fill="#382d2b" d="M663 399q36 1 55 12l18 104-13 61-30 3-13-81-33-41-8 113-27 9-13-76 7-88z"/>
+<path fill="#734834" d="M651 251q30-32 64-14 23 12 31 49l-11 124q-45 28-119 7l-2-88 7-58z"/>
+<path fill="#975843" d="M640 255q17-16 39-15 27 0 42 25l-19 29-46 28-36-8 3-32z"/>
+<path fill="#624638" d="M688 280q19 1 34-16 32 32 17 85l-12 63q-30 15-76 6l-24-42 36-62z"/>
+<path fill="#79775a" d="m631 313 55 6-9 98q-24 12-51 0l-4-35z"/>
+<path fill="#93916a" d="M631 321q14 16 34 13l-8 70-27 10-6-40z"/>
+<path fill="none" stroke="#af9873" stroke-width="2" opacity=".6" d="m644 341-4 48m13-41-4 39m-20-25-1 32"/>
+<path fill="#b97c56" d="m668 293-16 48-27 13-63 16-11-7-11 2-2-6 8-10 14-1 59-20 17-23 9-24z"/>
+<path fill="#d59c6a" d="m554 350 72-23 18-33 9 7-17 37-31 13-40 10-10 4-13-5z"/>
+<path fill="#a45e45" d="M646 254q15-7 26 6 8 11-1 31l-18 32-24-13 12-34z"/>
+<path fill="none" stroke="#db9b72" stroke-width="2" stroke-linecap="round" opacity=".65" d="m638 304 13-33 4-3m-11 10-4 9m45-30 19 3m-12 12 12 1"/>
+<path fill="none" stroke="#48352e" stroke-width="4" stroke-linecap="round" d="m550 357-37 14"/>
+<path fill="#ae7856" d="M646 222q9-23 31-22l10 25-7 29-20 8-13-21z"/>
+<path fill="#d5a171" d="M630 210q0-19 16-33 17-12 37-2l9 12-8 22-10 17-13 12-15-5-7-11-11-1 7-10z"/>
+<path fill="#35292a" d="M626 208q-13-7-6-18 10-24 34-32 28-8 43 10 15 17 1 38l-21 20-4-15q12-23-1-23-7 0-9 12l-8 10-1-15-10-3-7 12z"/>
+<path fill="#322727" d="M678 166q9-26 29-25 13 1 16 17 1 15-20 25z"/>
+<g fill="none" stroke="#af8964" stroke-width="1.35" stroke-linecap="round" opacity=".62">
+ <path d="M624 197q11-23 32-31m-23 30q12-19 32-25m-21 24q16-13 31-15m17-18 13-13m-4 20 10-12"/>
+ <path d="m636 213 10 2m1 12 7 2m31-21-9 11"/>
+</g>
+<path fill="url(#hatch)" d="M686 285q20-4 37-20 26 40 14 103l-8 45-34 10-12-44 20-45z"/>
+<!-- A substantial, empty-backed chair. Its rails emerge gradually from the shadow. -->
+<path fill="#3e2e28" d="M468 425q61-31 110-11l12 29 13 124-19 11-9-117-28 14 13 158-22 10-11-159-39 12 5 137-20 12-9-145-3-63z"/>
+<path fill="#896047" d="M468 424q57-30 111-12l9 18q-58-10-117 21z"/>
+<path fill="#6d4e3e" d="m476 470 103-37 3 13-104 37z"/>
+<path fill="none" stroke="#ac7c55" stroke-width="2" opacity=".66" d="m471 428q56-27 106-13m-98 57 99-34m-94 45 94-34m-6 2 14 119"/>
+<path fill="#583d32" d="M477 535q46-11 94-27l49 37-32 22-79 15-36-26z"/>
+<path fill="#7e563f" d="m479 536 94-26 45 31-99 37-46-25z"/>
+<path fill="url(#grain)" d="m479 536 94-26 45 31-99 37-46-25z"/>
+<!-- Supper table. Hand-carved curves and irregular inlaid marks. -->
+<path fill="#372925" d="m609 532 302-88 139 63v40l-45 17-8 106h-22l-4-93-271 91h-20l-5-48-34-6-14 56h-23l9-91-16-20z"/>
+<path fill="url(#table)" d="M605 534q40-22 145-51l139-44q24-7 55 4l106 55v22l-75 35-251 90q-46 12-71-12l-56-69q-11-20 8-30z"/>
+<path fill="#6b4436" d="m603 558 64 65q16 15 47 9l336-116v15L719 653q-27 8-49-6l-67-70z"/>
+<path fill="url(#grain)" d="M605 534q40-22 145-51l139-44q24-7 55 4l106 55v22l-75 35-251 90q-46 12-71-12l-56-69q-11-20 8-30z"/>
+<g fill="none" stroke="#b58058" stroke-linecap="round" opacity=".55">
+ <path d="M614 539q146-47 289-91m-274 111q160-40 325-101m-316 123q160-53 347-114m-321 130q150-49 354-119m-333 138q82-27 333-114" stroke-width="1.8"/>
+ <path d="m665 568 21-6m39-20 30-8m-38 46 34-12m49-48 34-11m122 19 25-9m-235 83 37-13m-134-40 19-7"/>
+</g>
+<!-- One unclaimed place setting catches the brightest rim of light. -->
+<path fill="#4a322c" d="M744 560q15-24 67-27 67-3 80 15 5 16-34 31-54 13-101-4z"/>
+<path fill="#947e5e" d="M735 543q8 19 28 32 20 12 64 6 31-3 51-24l3-26z"/>
+<path fill="#bf9d70" d="M747 546q26 18 68 13 45-3 66-23-9 22-38 32-55 22-88-9z"/>
+<path fill="#d6b98b" d="M735 538q6-33 71-37 56-3 75 22 11 15-7 26-41 25-105 13-29-5-34-24z"/>
+<path fill="#ead1a2" d="M747 529q14-22 60-24 36-4 59 13 15 13 2 21-42 22-97 13-24-3-24-23z"/>
+<path fill="#a18e6c" d="M759 537q22 16 66 8 25-3 35-16 7 6-3 14-15 10-39 12-41 4-59-18z"/>
+<path fill="#f0dbaa" d="M750 529q34-25 77-14 15 1 27 9-29 22-65 20-30 0-39-15z"/>
+<path fill="none" stroke="#b39b71" stroke-width="1.5" stroke-linecap="round" d="m767 529 10-3m-3 11 7-2m2-12 8-2m6 12 13-4m1 8 10-3m3-13 8 1m-6 9 9-1m-29-9 6 1"/>
+<path fill="#9f8b6c" d="M905 493q8 20 28 19 21 0 32-17l-2-11z"/>
+<path fill="#d6b68a" d="M912 481q11-12 36-9 23 2 16 14-8 14-43 9-18-3-9-14z"/>
+<path fill="#53665c" d="M919 482q18-11 38-3 10 5-3 10-21 6-32 0z"/>
+<path fill="none" stroke="#e5bc88" stroke-width="3" stroke-linecap="round" d="m682 573 61-16m-62 22 63-17"/>
+<path fill="none" stroke="#4c342c" stroke-width="3.4" stroke-linecap="round" d="m683 575 62-17m-63 23 64-18"/>
+<!-- Doorway shadow: lost edges instead of a separate image frame. -->
+<path fill="#342822" opacity=".58" d="M330 0q284 66 720 58v26q-423 24-681-41l-15 383-18 51z"/>
+<path fill="#27221f" opacity=".55" d="M1019 0h31v670h-14l-28-306z"/>
+<g stroke="#97745a" fill="none" stroke-linecap="round" opacity=".27">
+ <path d="M382 108q46 14 276-5m95-4q125-16 236-18M355 41l-10 288m10-241-13 404M1024 107l10 290" stroke-width="2"/>
+ <path d="m371 160 102 2m-91 29 40 3m-24 179 49-6m325-247 27-7m-87 96 35-10m61 128 46-8" stroke-width="1.1"/>
+</g>
+<path fill="url(#grain)" opacity=".53" d="M0 0h1050v670H0z"/>
+<path fill="url(#bottom)" d="M0 0h1050v670H0z"/>
+<path fill="url(#shade)" d="M0 0h1050v670H0z"/>
+</svg>

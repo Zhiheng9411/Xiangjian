@@ -9,7 +9,7 @@ test('province controls the same list and map and emits a stable URL',()=>{
   assert.equal(state.view,'map');
   assert.equal(filterKitchens(rows,state).length,1);
   assert.equal(listPath('find',state),'/kitchens?province=CN-SC&view=map');
-  assert.equal(readFilters({province:'CN-YN',view:'map'}).view,'cards');
+  assert.equal(readFilters({province:'CN-YN',view:'map'}).view,'map');
   assert.equal(readFilters({view:'map'}).view,'cards');
   assert.equal(canShowDemoMap('CN-SC'),true);
   assert.equal(canShowDemoMap('CN-YN'),false);

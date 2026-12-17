@@ -4,3 +4,12 @@
 /lib/generated/
 /public/visitor-assets/
 /app/visitor.css
+
+/.next-flow/
+/.next-demo/
+/.xj-data/
+/.next-sichuan/
+/.next-sichuan-dusk/
+/.next-sichuan-day/
+
+/.next-sichuan-release/

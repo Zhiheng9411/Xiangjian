@@ -1,5 +1,5 @@
 'use client';
-import { useFavorites } from './interactions';
+import { useFavorites } from './favorites-provider';
 import { Results } from './ui';
 import { filterKitchens,type Filters,type Kitchen } from '../lib/visitor';
 export function SavedResults({all,state}:{all:Kitchen[];state:Filters}) {

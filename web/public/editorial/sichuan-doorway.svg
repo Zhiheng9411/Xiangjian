@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 570">
+<title>门内有人烧火，桌边留了一个座</title>
+<defs>
+ <clipPath id="room"><path d="M136 76L761 65 803 570H101Z"/></clipPath>
+ <pattern id="wall" width="14" height="13" patternUnits="userSpaceOnUse"><path d="M1 10l5-2m4-6 3-1" fill="none" stroke="#553531" stroke-width=".6" opacity=".27"/></pattern>
+ <pattern id="cut" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 7L7-2m0 12 5-5" fill="none" stroke="#281b21" stroke-width=".8" opacity=".29"/></pattern>
+ <pattern id="earth" width="19" height="9" patternUnits="userSpaceOnUse"><path d="M2 3h8m3 5 4-1" fill="none" stroke="#eec17e" stroke-width=".8" opacity=".3"/></pattern>
+ <pattern id="wood" width="38" height="170" patternUnits="userSpaceOnUse"><path d="M8 -20q-7 40 1 80t-2 108M15-8q6 32 0 70t2 120M28-11q-6 47 0 78t-1 108" fill="none" stroke="#eebc83" stroke-width="1.1" opacity=".28"/></pattern>
+ <radialGradient id="light" cx=".68" cy=".38" r=".64"><stop stop-color="#f5dca0"/><stop offset="1" stop-color="#c88958"/></radialGradient>
+</defs>
+<path fill="#2c1e24" d="M0 0h880v570H0z"/>
+<g clip-path="url(#room)">
+ <path fill="url(#light)" d="M90 59h725v511H90z"/>
+ <path fill="#9d5844" d="M88 76l284 30-17 359-267 105z"/>
+ <path fill="#c57b53" d="M107 104l250 24-2 195-250 64z"/>
+ <path fill="url(#wall)" d="M99 79l263 37-7 231-257 110z"/>
+ <path fill="#db9b6d" d="M368 104l401-23 67 280-485 32z"/>
+ <path fill="url(#wall)" d="M367 105l417-20 51 278-483 35z"/>
+ <path fill="#94634c" d="m111 472 250-111 419-12 24 231H81z"/>
+ <path fill="#ba8155" d="m342 373 238-17 230 82 10 133H133z"/>
+ <path fill="#d9a36b" d="m487 387 156-32 152 46 27 147-76 22z"/>
+ <path fill="url(#earth)" d="m87 469 269-105 437-13 32 220H73z"/>
+ <g fill="none" stroke="#61423b" stroke-width="2" opacity=".55">
+  <path d="M241 569 461 375m-87 195 140-207m-3 207 39-207m117 207-75-209m196 135L624 361M149 509l651-17m-539-45 522-13m-441-39 425-9"/>
+  <path d="m201 551 22-2m377-118 27-1m-99 71 24 1m42-91 19 1m-202 56 31-1"/>
+ </g>
+ <!-- Sun on the yard through the half-open side window. -->
+ <path fill="#4b3430" d="m530 128 204-19 20 217-218 9z"/>
+ <path fill="#f1d491" d="m547 145 176-18 14 183-185 5z"/>
+ <path fill="#e1b77b" d="m551 233 24-20 24 10 27-39 43-22 57 29 9 114-184 11z"/>
+ <path fill="#a99a65" d="m550 256 30-21 42 10 52-42 25 2 29-15 11 114-185 12z"/>
+ <path fill="#78805b" d="m551 273 28 9 28-15 27 5 24-32 44-20 28 8 10 79-188 10z"/>
+ <path fill="#59634d" d="m552 284 33 7 19-8 8 32-58 2zm97 26q33-42 86-58l7 53z"/>
+ <path fill="#caa170" d="m552 296 50-10 24 10 39-1 27 13-141 12z"/>
+ <g fill="none" stroke="#4f5444" stroke-linecap="round">
+  <path d="M696 292q-12-73-3-141m0 57q-12-33-39-45m39 24q5-26 24-32m-23 72q11-16 35-23" stroke-width="4"/>
+  <path d="m663 177-17-1m46 20-18-13m34-18 9-3m-8 45 4-10m3 2 11-7" stroke-width="2"/>
+ </g>
+ <g fill="#62684d">
+  <path d="M687 150q-32-17-35 3 19 14 35-3m17 13q11-26 28-16-2 17-28 16m-5 20q18-15 31-9-11 13-31 9m-26 0q-15-18-37-11 11 15 37 11m39 23q11-19 25-19 0 15-25 19"/>
+  <path d="M638 171q-23 4-29-10 17-7 29 10m29-12q-20-15-15-26 14 4 15 26m39-17q-1-21 15-28 7 16-15 28"/>
+ </g>
+ <path fill="#5a3930" d="m627 136 11-2 5 179-10 1zm-78 89 180-15 1 9-181 14z"/>
+ <path fill="#efc382" d="m546 315 194-12 20 11-214 16z"/>
+ <path fill="#603a32" d="m547 330 212-16 0 9-211 17z"/>
+ <!-- Rafters, jars and a small bunch of drying peppers. -->
+ <path fill="#654034" d="m127 92 646-15-3 15-645 24zm231 1 18-1-9 272-13 5z"/>
+ <path fill="#59392e" d="m128 176 171 12-1 9-172-8z"/>
+ <g stroke="#412c2c" stroke-width="2" fill="#836047">
+  <path d="M166 170q-8-9-2-20l7-4v-8h18v9q13 11 8 25z"/>
+  <path fill="#6d5541" d="M209 175q-11-15-2-34l6-5v-10h19v10q13 9 10 40z"/>
+  <path fill="#aa7757" d="M255 178q-10-12-3-23l5-4v-7h17v7q10 9 8 29z"/>
+ </g>
+ <g fill="none" stroke="#d5a573" stroke-width="1.4" opacity=".7"><path d="m169 151 23 1m-24 6 26 1m13-16 30 1m-30 6 31 1m15 4 25 2"/></g>
+ <path fill="none" stroke="#674132" stroke-width="3" d="M404 105v44m-7-4 12 8 10-12"/>
+ <g fill="#a64638" stroke="#71392e" stroke-width="1.3">
+  <path d="M399 151q-9 3-10 24 5 4 12-8l3-13zm10 3q-5 20 8 29 6-1 1-12l-4-15zm-8 10q-6 10 0 29 6 3 6-10l-2-16zm17-14q3 11 15 15 5-3-5-13z"/>
+  <path d="M414 179q-3 18 7 24 4-4-2-20zm-22-9q-13 6-10 26 5 6 10-16z"/>
+ </g>
+ <!-- Stove masonry and the iron pan. -->
+ <path fill="#725544" d="m153 350 182-57 56 44-61 165-191 49z"/>
+ <path fill="#896956" d="m156 358 173-40-11 166-179 53z"/>
+ <path fill="#53413a" d="m328 319 63 17-60 164-12-14z"/>
+ <path fill="url(#cut)" d="m155 361 169-42-8 157-179 62z"/>
+ <path fill="#a28762" d="m151 349 181-56 56 41-180 65z"/>
+ <path fill="#8a6950" d="m152 350 42 39 188-61 5 9-187 63-52-40z"/>
+ <path fill="none" stroke="#bda184" stroke-width="2" opacity=".63" d="m155 406 164-48m-170 95 169-50m-174 99 171-58m-129-49-9 45m64-61-5 42m55-58-5 40m-77 29-7 47m55-64-4 46m33-58-6 38"/>
+ <path fill="#35252a" d="M175 475q2-34 37-42 31-7 36 18l-2 37-71 21z"/>
+ <path fill="#5a322c" d="m182 498 1-18q7-30 35-34 17-1 22 12l-2 25z"/>
+ <path fill="#e29a56" d="M201 489q-4-10 8-25 4 9 7 11l5-24q13 16 7 30z"/>
+ <path fill="#f5c481" d="m212 486 5-17 3 10 4-5-1 9z"/>
+ <path fill="#32262a" d="M194 329q3 23 24 34 29 15 63 2 26-9 37-40z"/>
+ <path fill="#4b3b36" d="M191 329q4-16 51-28 47-14 72 3 15 8 0 22-31 24-85 23-26 0-38-20z"/>
+ <path fill="#be8b5d" d="M212 328q5-12 34-19 34-11 51-3 13 9-8 18-29 13-56 11z"/>
+ <path fill="#a6503c" d="m218 325 13-8 12 3 5-7 11 4 8-8 19 5-11 6-15-1-10 8-11-4z"/>
+ <path fill="#879263" d="m231 321 11-7 8 1-9 8zm33-8 10-3 2 3-12 5z"/>
+ <path fill="none" stroke="#dcb587" stroke-width="2" d="M200 328q17 20 65 10 37-7 51-23"/>
+ <!-- Steam drawn as a few open paper cuts, not blurred effects. -->
+ <g fill="#f1d9ab" opacity=".84">
+  <path d="M231 311q20-22-6-43-21-23 9-52-14 32 14 47 32 20-17 48z"/>
+  <path d="M264 300q13-23-5-39-22-18 8-53 16-17 9-41 15 19 1 42-23 27-2 44 25 18-11 47z"/>
+  <path d="M284 292q20-15 12-41-4-16 19-36-9 18-5 30 12 28-26 47z"/>
+ </g>
+ <g fill="none" stroke="#f6e3ba" stroke-width="2" stroke-linecap="round" opacity=".68">
+  <path d="M222 305q23-11 9-31m30-22q-10-15 0-24m33 56q13-11 10-22m-64-57 8-10"/>
+ </g>
+ <!-- The cook: profile, bent shoulder and near hand tending the pan. -->
+ <path fill="#493632" d="M371 357q23-25 74-13l24 80-8 98-63 25-15-67-20-54z"/>
+ <path fill="#554037" d="M414 399q45-26 50-11l6 55-15 60-19-4-9-45-31-22z"/>
+ <path fill="#6d5142" d="M393 417q20 15 23 32l-1 65-16 20 54-6 14-20 4-73-15-25z"/>
+ <path fill="#6d483f" d="M357 265q13-22 40-28 21-7 39 9 22 20 27 52l-1 101q-45 40-93 9 0-66-14-83-13-25 2-60z"/>
+ <path fill="#a24d43" d="M358 271q16-25 44-24 32-1 48 35 14 29 10 96-36 25-78 7l-13-70z"/>
+ <path fill="url(#cut)" d="M384 256q44-17 64 34 11 26 10 53l-35-16-27-21z"/>
+ <path fill="#cd7355" d="M407 263q15-8 29 11l19 53-22 7-20-32z"/>
+ <path fill="#827956" d="M393 318q19 4 34-6l12 79q-27 19-48-3z"/>
+ <path fill="#e2b184" d="m381 284-19 40-42 9-18-8-14 4-1 7 17 7 61 3 14-6 22-36z"/>
+ <path fill="#db986f" d="m322 333 40-14 30-45 12 8-24 55-11 7-48 1z"/>
+ <path fill="#9b493e" d="M387 259q18 0 22 17 1 19-21 48l-25-14 15-31z"/>
+ <path fill="#bb5e48" d="M383 266q12-14 23 0l-2 14-21 35-16-7 15-32z"/>
+ <path fill="none" stroke="#e48f6a" stroke-width="2" d="m380 283 10-16m-13 31 12-17m21-19 12 3m-13 55 11 44m-16-31 9 38"/>
+ <path fill="#cf9569" d="m361 231 23-19 20 24-9 28-17 5-8-27z"/>
+ <path fill="#e6ad7d" d="M348 204q9-16 26-15 24 0 28 21l-5 18-12 11-9 13-16-7-5-7-9-1 6-12-5-6z"/>
+ <path fill="#3f2b2a" d="M348 217q-19-2-16-14 0-14 22-24 16-11 37-4 10 2 13 13 14 1 15 12 2 13-17 16l-3 14-14 8 2-18q4-8-3-13-6-4-11 6l-4 12-6-4-4-11z"/>
+ <path fill="#392729" d="M398 190q6-19 17-30 12-4 21 4 5 10-4 22l-19 8z"/>
+ <path fill="none" stroke="#b58b6d" stroke-width="1.1" opacity=".7" d="m337 201q17-22 41-19m-33 27q18-17 36-18m-6 8q14-9 23 0m11-15q5-14 15-17m-8 22 12-11"/>
+ <path fill="none" stroke="#735142" stroke-width="1.7" stroke-linecap="round" d="m352 226 9 1m-2 13 8-1m26-22 2 11"/>
+ <path fill="none" stroke="#67513f" stroke-width="3" stroke-linecap="round" d="m301 330-48-10"/>
+ <path fill="#6c6150" d="M239 318q11-5 28 2l5 4q-16 3-29-1z"/>
+ <!-- The spare seat holds the right edge of the composition. -->
+ <path fill="#4b3830" d="m687 375 66-10 9 107-12 1-12-92-44 6 10 91-12 1z"/>
+ <path fill="#71503c" d="m692 375 57-7 3 30-55 11zm4 43 58-11 1 10-57 12z"/>
+ <path fill="none" stroke="#aa7753" stroke-width="2" d="m701 383 40-7m-39 15 41-6"/>
+ <path fill="#594032" d="m704 461 50-17 46 20-3 15-15-2-4 72-11 2-2-75-48 6-7 53-11-3 3-57z"/>
+ <path fill="#9f6a45" d="m705 460 49-17 43 20-59 20z"/>
+ <path fill="url(#earth)" d="m703 460 51-16 43 20-59 20z"/>
+ <!-- A shared table, with an unclaimed pair of chopsticks and rice bowl. -->
+ <path fill="#4c342d" d="m435 446 200-38 88 56-7 21-19 4 0 81h-18l-6-82-163 37-11 45h-17l4-47-51-38z"/>
+ <path fill="#7c5139" d="m432 442 203-44 91 55-219 58z"/>
+ <path fill="#a66b45" d="m438 438 199-39 87 53-215 51z"/>
+ <path fill="url(#earth)" d="m438 438 198-39 87 53-213 51z"/>
+ <path fill="#633f32" d="m433 448 75 57 215-52-2 13-212 55-77-61z"/>
+ <path fill="none" stroke="#c08a57" stroke-width="2" opacity=".7" d="m466 460 199-47m-175 64 197-49m-171 72 195-48m-211-21 11-3m119 40 24-5"/>
+ <path fill="#614032" d="M541 459q11-19 55-26 55-9 77 9 17 13-9 25-43 22-104 10-31-5-19-18z"/>
+ <path fill="#e5bf8c" d="M537 448q10-18 51-25 48-11 72 6 16 8 3 21-18 19-78 20-58 0-48-22z"/>
+ <path fill="#edcd9b" d="M550 446q17-18 66-19 34-1 42 14-2 9-25 14-31 10-68 2-11-4-15-11z"/>
+ <path fill="#9e503d" d="M557 445q20-16 62-14 35 0 31 11-10 10-47 11-31 2-46-8z"/>
+ <path fill="#d98b54" d="m566 443 12-6 13 2 11-6 12 2 13-1 13 6-12 3-10-3-11 7-13-4-14 4z"/>
+ <path fill="#657449" d="m577 445 16-10 3 3-14 8zm32-9 19 6-1 3-20-6zm15 11 14-8 4 2-12 7z"/>
+ <path fill="#8b8c68" d="M474 438q9 25 37 29 23-1 34-24z"/>
+ <ellipse cx="509" cy="438" rx="37" ry="13" fill="#e7c998"/>
+ <path fill="#f4e0b3" d="M480 435q6-9 14-8l11-7 13 5 15 4 5 7q-15 11-43 7z"/>
+ <path fill="none" stroke="#b99c6e" stroke-width="1.1" d="m487 435 8-2m5-4 6-2m-6 10 12-1m5-6 7 2m-3 6 6-1"/>
+ <path fill="#e5c88f" d="M631 416q3 13 18 13t23-8l-1-13z"/>
+ <ellipse cx="651" cy="409" rx="21" ry="8" fill="#e8c38a"/>
+ <path fill="#4e5642" d="M633 410q12-8 36-1-3 6-17 7-15 2-19-6z"/>
+ <path fill="none" stroke="#f1cea0" stroke-width="2.2" stroke-linecap="round" d="m508 477 40-9m-38 14 39-10"/>
+ <path fill="none" stroke="#543a30" stroke-width="3" stroke-linecap="round" d="m511 478 38-9m-38 14 39-10"/>
+</g>
+<!-- Doorway in shadow: rough printed wood rather than a frame around an icon. -->
+<path fill="#49302c" d="M0 0h880v94L741 82 151 103 124 570H0zm743 83 137-15v502H792z"/>
+<path fill="#633c33" d="M0 17 880 0v33L0 72zm0 85 148-18-22 486H0z"/>
+<path fill="#4d302d" d="M4 105 107 91 84 570H0zm755-14 121-13v492h-61z"/>
+<path fill="url(#wood)" d="M0 104 135 89l-24 481H0zm767-9 113-13v488h-58z" opacity=".52"/>
+<path fill="#342429" d="M0 54 880 22v56L0 115z"/>
+<path fill="#714638" d="m0 106 880-34v9L0 121z"/>
+<path fill="none" stroke="#a27052" stroke-width="2" opacity=".61" d="m12 39 843-23m-791 66 733-29M108 117 88 537m40-419-26 432M782 99l39 442m-13-350 31 368"/>
+<path fill="none" stroke="#261d22" stroke-width="2" opacity=".8" d="m46 143-2 176m26-170-6 288m774-242 14 156m-6 18 11 164M101 124 80 555"/>
+<path fill="#2c2224" d="M0 549 119 535l151 22 526-14 84-13v40H0z"/>
+<path fill="#554039" d="m0 548 124-16 150 23 518-15 88-12v7l-85 11-516 16-159-21L0 555z"/>
+<path fill="none" stroke="#78594c" stroke-width="1.2" d="m17 556 100-11 119 18m568-18 58-8"/>
+</svg>

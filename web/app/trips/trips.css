@@ -1,0 +1,15 @@
+.trips-page{max-width:58rem;margin-inline:auto}
+.trips-header{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.trips-header h1{margin:0!important}
+.trips-back{display:inline-block;margin-bottom:.55rem}
+.trips-page .trips-group{display:grid;gap:.8rem}
+.trips-group h2{margin:0}
+.trips-page .trips-group .trip-record{margin:0;padding:1rem;border:1px solid var(--line);border-radius:.65rem}
+.trip-record p{margin:.45rem 0}
+.trip-record .review-title{gap:.65rem;align-items:start}
+.trip-record .trip-status{white-space:nowrap;font-size:.8rem;line-height:1.5;border-radius:999px;padding:.16rem .58rem;background:#edf0f3;color:#465262}
+.trip-record .trip-status[data-status="confirmed"]{background:#e8f2ea;color:#245334}
+.trip-record .trip-status[data-status="pending"]{background:#f9ede3;color:#824322}
+.trip-record .trip-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.65rem}
+.trips-page .trips-signed-out{padding:clamp(1.1rem,4vw,2.1rem)}
+.trips-page .trips-signed-out h2{margin-top:0}

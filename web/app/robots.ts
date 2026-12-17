@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
-// Demo catalogue: do not advertise indexable URLs. A real catalogue will replace this policy.
+import { indexEnabled,siteUrl } from '../lib/site-url';
+export const dynamic='force-dynamic';
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: '*', disallow: '/' } };
+  return indexEnabled()
+    ? {rules:{userAgent:'*',allow:['/','/api/media/'],disallow:['/host','/admin','/account','/trips','/inbox','/saved','/api/']},sitemap:new URL('/sitemap.xml',siteUrl()).href}
+    : {rules:{userAgent:'*',disallow:['/','/api/media/']}};
 }

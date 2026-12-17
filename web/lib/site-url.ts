@@ -8,3 +8,8 @@ export function siteUrl(): URL {
   }
   return url;
 }
+
+export function indexEnabled():boolean {
+  return process.env.XJ_PUBLIC_INDEX==='1' && process.env.XJ_DEMO!=='1' && process.env.XJ_FIXTURE_PREVIEW!=='1' &&
+    !!process.env.DATABASE_URL && !!process.env.SITE_URL && siteUrl().protocol==='https:';
+}

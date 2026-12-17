@@ -5,7 +5,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 const port = process.env.SMOKE_PORT || '3317';
 const base = 'http://127.0.0.1:' + port;
 const server = spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','-p',port],
-  {env:{...process.env,NEXT_TELEMETRY_DISABLED:'1'},stdio:['ignore','pipe','pipe']});
+  {env:{...process.env,NEXT_TELEMETRY_DISABLED:'1',XJ_DEMO:'1',XJ_PUBLIC_INDEX:'0'},stdio:['ignore','pipe','pipe']});
 let log='';
 for(const stream of [server.stdout,server.stderr]) stream.on('data',buf=>log+=buf);
 try {
@@ -19,7 +19,7 @@ try {
     assert.equal(res.status,code,path);
     return await res.text();
   }
-  assert.match(await page('/'),/<h1[^>]*>到乡间吃顿家常饭<\/h1>/);
+  assert.match(await page('/'),/<h1[^>]*>(?:<span>)?到乡间(?:<\/span><span>)?吃顿家常饭(?:<\/span>)?<\/h1>/);
   const list=await page('/kitchens?province=CN-SC&view=map&q='+encodeURIComponent('豆花'));
   assert.match(list,/<strong>1(?:<!-- -->)? 家厨房/);
   assert.match(list,/示例厨房地图/);

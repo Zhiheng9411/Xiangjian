@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {GeographicPanel} from './map-panel';
 import type { CSSProperties } from 'react';
 import { FavoriteButton } from './interactions';
 import {provinces} from '../lib/provinces';
@@ -16,7 +17,7 @@ export function Rating({item}:{item:Kitchen}) {
 }
 export function Cards({items,scope,state}:{items:Kitchen[];scope:Scope;state?:Filters}) {
   return <div className="cards">{items.map((k,i)=><article className="kitchen-card" key={k.id}>
-    <Link className="card-hit" href={detailHref(k.id,scope,state)}>
+    <Link className="card-hit" href={detailHref(k.slug||k.id,scope,state)}>
       <Picture id={k.photos[0]} alt={k.title+' 图片参考'} className="card-photo" eager={i<3}/>
       <div className="card-body"><h3>{k.title}</h3><p>{k.area} / {k.activity}</p>
         <div className="card-meta"><Rating item={k}/><span className="price">{price(k)} / {k.unit}</span></div>
@@ -29,7 +30,7 @@ export function Cards({items,scope,state}:{items:Kitchen[];scope:Scope;state?:Fi
 function DemoMap({items,scope,state}:{items:Kitchen[];scope:Scope;state:Filters}) {
   const model:DemoMapModel={kind:'demo',markers:items.flatMap(k=>{
     const point=demoPoint(k.xy[0],k.xy[1]);
-    return point?[{kitchenId:k.id,label:k.area,href:detailHref(k.id,scope,state),point}]:[];
+    return point?[{kitchenId:k.id,label:k.area,href:detailHref(k.slug||k.id,scope,state),point}]:[];
   })};
   const byId=new Map(items.map(k=>[k.id,k]));
   return <section className="map-area" aria-label="示例厨房地图">
@@ -58,12 +59,12 @@ export function Results({items,state,scope,noFavorites=false}:{
     <h1 id="page-title">{scope==='saved'?'收藏的厨房':'找厨房'}</h1>
     <div className="search-controls"><form action={scopes[scope]} role="search" key={state.province+'|'+state.q+'|'+state.view}>
       {state.view==='map' && <input name="view" type="hidden" value="map"/>}
-      <label className="field-region">地区<select name="province" defaultValue={state.province}>
+      <label className="field-region">地区<select className="province-select" name="province" defaultValue={state.province}>
         <option value="">全部省份</option>{Object.entries(provinces).map(([code,label])=><option key={code} value={code}>{label}</option>)}
       </select></label>
       <label className="field-query">关键词<input name="q" type="search" maxLength={80} defaultValue={state.q} placeholder="搜菜名、地名或做客内容"/></label>
       <button className="button button-primary">搜索</button>
-    </form>{canShowDemoMap(state.province)&&<nav className="view-choice" aria-label="显示方式">
+    </form>{((items.some(k=>k.demo) && canShowDemoMap(state.province)) || (state.province && items.some(k=>k.geo)))&&<nav className="view-choice" aria-label="显示方式">
       {(['cards','map'] as const).map(view=><Link key={view} href={listPath(scope,{...state,view})}
         aria-current={view===state.view?'true':undefined}>{view==='cards'?'列表':'地图'}</Link>)}
     </nav>}</div>
@@ -74,7 +75,7 @@ export function Results({items,state,scope,noFavorites=false}:{
       <p>{noFavorites?'逛逛看，遇到喜欢的就点一下爱心。':'换个关键词，或者试试其他地区。'}</p>
       <Link className="text-link" href={noFavorites?'/kitchens':clear}>{noFavorites?'去找厨房':'清除筛选'}</Link>
     </div> : state.view==='map' ? <div className="map-layout">
-      <Cards items={items} scope={scope} state={state}/><DemoMap items={items} scope={scope} state={state}/>
+      <Cards items={items} scope={scope} state={state}/>{items.some(k=>k.demo) ? <DemoMap items={items} scope={scope} state={state}/> : <GeographicPanel items={items} scope={scope} state={state}/>}
     </div> : <Cards items={items} scope={scope} state={state}/>}
   </>;
 }

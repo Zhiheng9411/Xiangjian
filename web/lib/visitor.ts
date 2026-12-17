@@ -1,12 +1,13 @@
 import type { ExperienceMode,PhotoKind } from './experience';
 import {provinceCode,type ProvinceCode} from './provinces.ts';
 import {canShowDemoMap} from './map-contract.ts';
+import type {GeoPoint} from './map-contract';
 export type Kitchen = {
-  province:ProvinceCode; id: string; title: string; area: string; activity: string;
+  slug?:string; demo?:boolean; capacity?:number; geo?:GeoPoint; updatedAt?:string; province:ProvinceCode; id: string; title: string; area: string; activity: string;
   price: number; unit: string; photos: string[]; xy: number[]; count: number;
   modes: ExperienceMode[]; categoryPhotos?:Partial<Record<PhotoKind,string>>;
   score?: number; intro: string; steps: string[];
-  reviews?: { name: string; score: number; note: string }[];
+  reviews?: { id?:string; name: string; score: number; note: string; reply?:string }[];
 };
 export type Search = Record<string, string | string[] | undefined>;
 export const scopes = { find: '/kitchens', saved: '/saved' } as const;
@@ -17,7 +18,7 @@ export function readFilters(search: Search = {}) {
   const province=provinceCode(first('province'));
   return {
     province, q: first('q').trim().slice(0, 80), area: first('area').trim().slice(0, 30),
-    view: first('view') === 'map' && canShowDemoMap(province) ? 'map' as const : 'cards' as const,
+    view: first('view') === 'map' && !!province ? 'map' as const : 'cards' as const,
     from: first('from') === 'saved' ? 'saved' as const : 'find' as const,
   };
 }
@@ -39,12 +40,12 @@ function withFilters(path: string, state: Partial<Filters>, detail: boolean) {
   if (state.province) query.set('province',state.province);
   if (state.area) query.set('area',state.area);
   if (state.q) query.set('q',state.q);
-  if (state.view === 'map' && canShowDemoMap(state.province || '')) query.set('view','map');
+  if (state.view === 'map' && state.province) query.set('view','map');
   if (detail && state.from === 'saved') query.set('from','saved');
   return path + (query.size ? '?' + query : '');
 }
-export const photo = (id: string) => '/visitor-assets/' + id + '.jpg';
-export const price = (item: Kitchen) => '¥' + new Intl.NumberFormat('zh-CN').format(item.price);
+export const photo = (id: string) => /^\/api\/media\/[a-z0-9-]+$/i.test(id) ? id : '/visitor-assets/' + id + '.jpg';
+export const price = (item: Kitchen) => '¥' + new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2}).format(item.price);
 export function rating(item: Kitchen) {
   const count = Number.isInteger(item.count) && item.count > 0 ? item.count : 0;
   const score = count >= 3 && item.score && item.score >= 1 && item.score <= 5 ? item.score.toFixed(1) : null;

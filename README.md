@@ -1,15 +1,38 @@
-# 乡间一餐｜交互式网页原型
+# 乡间一餐
 
-## Next.js 游客端（0.43.0-rc.1）
+连接游客与真实乡村家庭厨房：到主人家做客，不做逐菜点单。
 
-运行 `cd web`、`npm ci`、`npm run dev`，打开 http://127.0.0.1:3000 。独立厨房链接及支付预留见 [迁移和上线说明](docs/NEXT-VISITOR-DELIVERY.md)。下文仍适用于不依赖第三方包的旧原型。
+## 真实业务版 · 0.45.0-rc.1
 
-## 游客端三页审核版（0.42.0-rc.2）
-- 运行 `npm start`（或 `node server.mjs`），打开 `http://127.0.0.1:4173/front/`。
-- `npm run review:visitor` 生成可离线打开的游客端单文件；`npm run test:visitor` 检查筛选、URL、收藏与评分规则。
-- 主人端仍在 `/index.html#hostpanel`；原首页、原单文件审核流程与本地数据不迁移。
-- 页面目标、样式和范围见 [游客端设计说明](front/DESIGN.md)；演示没有真实预约服务或真实评价。
+游客端、主人端和管理员端共用同一套 Next.js 应用和数据库。前端用 React、TypeScript 和原生 CSS；服务端用 Node.js Route Handlers 和 PostgreSQL（pg + 版本化 SQL）。PGlite 只用于本机单进程联调。
 
+已实现独立厨房详情、发布审核、五类照片、主人认领、开放档期、预约确认与防超订、取消、完单评价、收藏、站内通知、预约留言和接待报表。支付及退款不在本期；示例厨房不会混入真实目录。
+
+### Windows 本机运行
+
+```powershell
+cd web
+npm ci
+$env:XJ_LOCAL_DB = '1'
+$env:XJ_BUILD_DIR = '.next-flow'
+$env:SITE_URL = 'http://127.0.0.1:3001'
+npm run build
+npm run start -- --port 3001
+```
+
+打开 http://127.0.0.1:3001 。空目录是正常的：先按[后台启动与联调指南](docs/BUSINESS-BACKEND.md)建立管理员，提交并发布厨房，就能用另一账号预订。本机数据库不要上传到 Git。正式 PostgreSQL 使用独立 DATABASE_URL 和 npm run db:migrate，不共享本机 PGlite 数据。
+
+- [公网配置预检与云部署边界](docs/PUBLIC-CANDIDATE-RUNBOOK.md)
+- [安全、隐私与抗滥用上线清单](docs/SECURITY-PRIVACY-ROADMAP.md)
+- [四川六家测试版与上线备选](docs/PILOT-RELEASE-OPTIONS.md)
+- [当前实现状态和已知限制](docs/IMPLEMENTATION_STATUS_CURRENT.md)
+- [完整闭环和测试命令](docs/BUSINESS-BACKEND.md)
+- [移动端验收与真机待测](docs/MOBILE-ACCEPTANCE.md)
+- [原始产品设计](docs/PRODUCT_DESIGN.md)和 [更新记录](CHANGELOG.md)
+
+## 历史静态审核稿
+
+旧游客三页、单文件审核稿和旧主人工作台作为设计历史保留，与上面的账号、数据和预约不互通。根目录运行 node server.mjs 后，旧游客入口是 http://127.0.0.1:4173/front/ ，旧主人端是 http://127.0.0.1:4173/index.html#hostpanel 。下方为旧版说明，不代表业务版的当前能力。
 
 ## 版本与审核
 

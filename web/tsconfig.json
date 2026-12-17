@@ -29,7 +29,17 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next-flow/types/**/*.ts",
+    ".next-flow/dev/types/**/*.ts",
+    ".next-sichuan/types/**/*.ts",
+    ".next-sichuan/dev/types/**/*.ts",
+    ".next-sichuan-dusk/types/**/*.ts",
+    ".next-sichuan-dusk/dev/types/**/*.ts",
+    ".next-sichuan-day/types/**/*.ts",
+    ".next-sichuan-day/dev/types/**/*.ts",
+    ".next-sichuan-release/types/**/*.ts",
+    ".next-sichuan-release/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
