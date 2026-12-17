@@ -1,5 +1,12 @@
 # 乡间一餐｜交互式网页原型
 
+## 游客端三页审核版（0.42.0-rc.2）
+- 运行 `npm start`（或 `node server.mjs`），打开 `http://127.0.0.1:4173/front/`。
+- `npm run review:visitor` 生成可离线打开的游客端单文件；`npm run test:visitor` 检查筛选、URL、收藏与评分规则。
+- 主人端仍在 `/index.html#hostpanel`；原首页、原单文件审核流程与本地数据不迁移。
+- 页面目标、样式和范围见 [游客端设计说明](front/DESIGN.md)；演示没有真实预约服务或真实评价。
+
+
 ## 版本与审核
 
 在项目根目录运行 `npm run review`，按终端提示打开 `releases/` 下的单文件 HTML。可单独复制给审核者。相同版本如已有不同内容，先递增 package.json 中的候选编号，避免覆盖。需要恢复旧版时可从对应 Git 标签导出源码。原始标签 `v0.41.0` 直接包含单文件。

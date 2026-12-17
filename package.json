@@ -1,12 +1,14 @@
 {
   "name": "xiangjian-yican-prototype",
-  "version": "0.42.0-rc.1",
+  "version": "0.42.0-rc.2",
   "private": true,
   "type": "module",
   "description": "乡间一餐交互式网页原型",
   "scripts": {
     "start": "node server.mjs",
     "review": "npm run check:js && node scripts/build-review.mjs",
-    "check:js": "node scripts/check-inline-js.mjs"
+    "check:js": "node scripts/check-inline-js.mjs",
+    "review:visitor": "node scripts/build-visitor-review.mjs",
+    "test:visitor": "node --test tests/visitor-model.test.mjs"
   }
 }

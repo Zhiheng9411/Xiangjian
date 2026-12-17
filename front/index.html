@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f5f7">
+<title>乡间一餐</title>
+<link rel="stylesheet" href="./visitor.css">
+<script src="./assets/credits.js" defer></script>
+<script src="./data.js" defer></script>
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+ <div class="shell header-inner">
+  <a class="brand" href="?page=home" data-route aria-label="乡间一餐首页">乡间一餐</a>
+  <nav class="main-nav" aria-label="主导航">
+   <a href="?page=home" data-route data-nav="home">首页</a>
+   <a href="?page=find" data-route data-nav="find">找厨房</a>
+   <a href="?page=saved" data-route data-nav="saved">收藏</a>
+  </nav>
+  <div class="header-actions">
+   <a class="button button-small" id="host-link" href="../index.html#hostpanel">开放我的厨房</a>
+   <button type="button" class="icon-button info-button" data-credits aria-label="图片来源">i</button>
+  </div>
+ </div>
+</header>
+<main class="shell main" id="main" tabindex="-1"></main>
+<div class="sr-only" id="announcer" role="status"></div>
+<dialog id="gallery-dialog" aria-labelledby="gallery-title">
+ <div class="dialog-heading"><h2 id="gallery-title">厨房相册</h2><button class="button button-small" data-close-dialog>关闭</button></div>
+ <figure class="gallery-frame"><img id="gallery-image" alt=""></figure>
+ <div class="gallery-controls">
+   <button type="button" class="button" data-gallery-step="-1">上一张</button>
+   <span id="gallery-count" aria-live="polite"></span>
+   <button type="button" class="button" data-gallery-step="1">下一张</button>
+ </div>
+</dialog>
+<dialog id="info-dialog" aria-labelledby="info-title">
+ <div class="dialog-heading"><h2 id="info-title"></h2><button class="button button-small" data-close-dialog>关闭</button></div>
+ <div id="info-content"></div>
+</dialog>
+<noscript><p class="shell">请启用 JavaScript，才能浏览厨房和相册。</p></noscript>
+</body>
+</html>
