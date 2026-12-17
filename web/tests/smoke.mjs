@@ -20,7 +20,7 @@ try {
     return await res.text();
   }
   assert.match(await page('/'),/<h1[^>]*>到乡间吃顿家常饭<\/h1>/);
-  const list=await page('/kitchens?view=map&q='+encodeURIComponent('豆花'));
+  const list=await page('/kitchens?province=CN-SC&view=map&q='+encodeURIComponent('豆花'));
   assert.match(list,/<strong>1(?:<!-- -->)? 家厨房/);
   assert.match(list,/示例厨房地图/);
   const detailResponse=await fetch(base+'/kitchens/dujiangyan-tofu?from=saved', {headers:{'User-Agent':'Googlebot'}});

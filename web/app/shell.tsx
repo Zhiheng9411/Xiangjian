@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Scope } from '../lib/visitor';
-import { siteUrl } from '../lib/site-url';
+
 import { Credits } from './interactions';
 
-export function Shell({current, children}: {current:'home'|Scope;children:ReactNode}) {
-  const local = ["127.0.0.1", "localhost", "[::1]"].includes(siteUrl().hostname);
+export function Shell({current, children}: {current:'home'|'host'|Scope;children:ReactNode}) {
+
   return <>
     <a className="skip" href="#main">跳转到主要内容</a>
     <header className="site-header"><div className="shell header-inner">
@@ -16,7 +16,7 @@ export function Shell({current, children}: {current:'home'|Scope;children:ReactN
         <Link aria-current={current==='saved'?'page':undefined} href="/saved">收藏</Link>
       </nav>
       <div className="header-actions">
-        {local && <a className="button button-small" href="http://127.0.0.1:4173/index.html#hostpanel">开放我的厨房</a>}
+        <Link className="button button-small" aria-current={current==="host"?"page":undefined} href="/host">开放我的厨房</Link>
         <Credits/>
       </div>
     </div></header>

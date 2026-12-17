@@ -1,6 +1,10 @@
+import type { ExperienceMode,PhotoKind } from './experience';
+import {provinceCode,type ProvinceCode} from './provinces.ts';
+import {canShowDemoMap} from './map-contract.ts';
 export type Kitchen = {
-  id: string; title: string; area: string; activity: string;
+  province:ProvinceCode; id: string; title: string; area: string; activity: string;
   price: number; unit: string; photos: string[]; xy: number[]; count: number;
+  modes: ExperienceMode[]; categoryPhotos?:Partial<Record<PhotoKind,string>>;
   score?: number; intro: string; steps: string[];
   reviews?: { name: string; score: number; note: string }[];
 };
@@ -10,16 +14,17 @@ export type Scope = keyof typeof scopes;
 
 export function readFilters(search: Search = {}) {
   const first = (key: string) => typeof search[key] === 'string' ? search[key] : '';
+  const province=provinceCode(first('province'));
   return {
-    q: first('q').trim().slice(0, 80), area: first('area').trim().slice(0, 30),
-    view: first('view') === 'map' ? 'map' as const : 'cards' as const,
+    province, q: first('q').trim().slice(0, 80), area: first('area').trim().slice(0, 30),
+    view: first('view') === 'map' && canShowDemoMap(province) ? 'map' as const : 'cards' as const,
     from: first('from') === 'saved' ? 'saved' as const : 'find' as const,
   };
 }
 export type Filters = ReturnType<typeof readFilters>;
-export function filterKitchens(items: Kitchen[], {q,area}: Filters) {
+export function filterKitchens(items: Kitchen[], {q,area,province}: Filters) {
   const key = q.toLowerCase();
-  return items.filter(k => (!area || k.area === area) &&
+  return items.filter(k => (!province || k.province === province) && (!area || k.area === area) &&
     (!key || [k.title,k.area,k.activity,k.intro].join(' ').toLowerCase().includes(key)));
 }
 export function detailPath(id: string) { return '/kitchens/' + encodeURIComponent(id); }
@@ -31,9 +36,10 @@ export function detailHref(id: string, scope: Scope, state: Partial<Filters> = {
 }
 function withFilters(path: string, state: Partial<Filters>, detail: boolean) {
   const query = new URLSearchParams();
+  if (state.province) query.set('province',state.province);
   if (state.area) query.set('area',state.area);
   if (state.q) query.set('q',state.q);
-  if (state.view === 'map') query.set('view','map');
+  if (state.view === 'map' && canShowDemoMap(state.province || '')) query.set('view','map');
   if (detail && state.from === 'saved') query.set('from','saved');
   return path + (query.size ? '?' + query : '');
 }

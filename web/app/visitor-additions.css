@@ -1,0 +1,36 @@
+.photo-types,.booking-photos ul {list-style:none;padding:0;margin:0}
+.photo-types {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.photo-types li {background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden;scroll-margin-top:20px}
+.photo-types li>div {padding:7px 8px;min-height:76px}
+.photo-types img,.photo-placeholder {width:100%;aspect-ratio:1.5;height:auto;object-fit:cover}
+.photo-placeholder {display:grid;place-items:center;background:#e9edf2;color:var(--muted);font-size:12px}
+.photo-types li:target {border-color:var(--red)}
+.photo-types p {font-size:12px;overflow-wrap:anywhere}
+.album-link {display:inline-block;margin-top:8px;font-size:13px}
+.booking-mode {margin-top:12px}
+.booking-mode b {font-size:15px;color:var(--ink)}
+.booking-photos {margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.booking-photos h2 {font-size:14px;margin-bottom:7px}
+.booking-photos ul {display:flex;flex-wrap:wrap;gap:6px}
+.booking-photos a {display:block;background:var(--bg);border-radius:5px;padding:5px 8px;font-size:13px;min-height:36px}
+.booking-photos a:hover {background:var(--wash)}
+.booking-photos a.muted {border:1px dashed var(--line)}
+.host-page {max-width:850px;margin-inline:auto}
+.host-page>p {margin-top:7px}
+.host-form {margin-top:24px;display:grid;gap:20px}
+.host-card {min-width:0;background:white;padding:18px;border:1px solid var(--line);border-radius:10px}
+.host-card h2 {font-size:21px;margin-bottom:11px}
+.host-fields {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.host-fields .host-intro {grid-column:1/-1}
+.host-form textarea {font:inherit;padding:8px;border:1px solid var(--line);border-radius:7px;resize:vertical}
+.host-upload-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.host-upload {padding:10px;border:1px dashed #a4a0ad;border-radius:8px;min-width:0;display:grid;gap:5px;align-content:start}
+.host-upload[data-dragging=true] {border-color:var(--red);background:var(--wash)}
+.host-upload img {width:100%;height:auto;aspect-ratio:1.65}
+.host-upload input {height:auto;min-height:0;padding:5px;font-size:12px}
+.host-upload .button {justify-self:start}
+.host-filename {overflow-wrap:anywhere;font-size:12px}
+.host-actions {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.host-actions .booking-result {margin:0}
+@media(max-width:650px) {.photo-types,.host-upload-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px) {.host-fields {grid-template-columns:1fr}}

@@ -1,4 +1,5 @@
 import './visitor.css';
+import './visitor-additions.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { siteUrl } from '../lib/site-url';

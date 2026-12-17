@@ -7,6 +7,6 @@ export const metadata: Metadata = { title: '找厨房', alternates: {canonical: 
 export default async function Kitchens({searchParams}:{searchParams:Promise<Search>}) {
   const state = readFilters(await searchParams);
   const all = await getKitchens();
-  return <Shell current="find"><Results scope="find" areas={[...new Set(all.map(k=>k.area))]} state={state}
+  return <Shell current="find"><Results scope="find" state={state}
     items={filterKitchens(all,state)} /></Shell>;
 }

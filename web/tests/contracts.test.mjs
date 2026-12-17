@@ -5,7 +5,7 @@ import {cny,checkoutEnabled} from '../lib/payment-contract.ts';
 import {siteUrl} from '../lib/site-url.ts';
 
 test('detail URLs preserve browse state and escape filters',()=>{
-  const f=readFilters({q:' 豆花 & 茶 ',area:'都江堰',view:'map',from:'saved'});
+  const f=readFilters({q:' 豆花 & 茶 ',area:'都江堰',province:'CN-SC',view:'map',from:'saved'});
   const url=new URL(detailHref('tofu', 'saved', f),'https://example.com');
   assert.equal(url.pathname,'/kitchens/tofu');
   assert.equal(url.searchParams.get('q'),'豆花 & 茶');
@@ -13,7 +13,7 @@ test('detail URLs preserve browse state and escape filters',()=>{
   assert.equal(listPath('saved',f).split('?')[0],'/saved');
 });
 test('invalid query shapes do not select unrestricted routes',()=>{
-  assert.deepEqual(readFilters({q:['a','b'],area:['a'],view:'external',from:'https://bad.invalid'}),{q:'',area:'',view:'cards',from:'find'});
+  assert.deepEqual(readFilters({q:['a','b'],area:['a'],view:'external',from:'https://bad.invalid'}),{province:'',q:'',area:'',view:'cards',from:'find'});
   assert.equal(readFilters({q:'字'.repeat(200)}).q.length,80);
 });
 test('filter and rating rules remain consistent across list and map',()=>{

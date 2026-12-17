@@ -7,6 +7,7 @@ import { Booking, Gallery, Reviews } from '../../interactions';
 import { Rating } from '../../ui';
 import { Shell } from '../../shell';
 import { Share } from './share';
+import { PhotoTypes } from './photo-types';
 type Props={params:Promise<{slug:string}>;searchParams:Promise<Search>};
 export async function generateMetadata({params}:Props): Promise<Metadata> {
   const {slug}=await params;
@@ -33,6 +34,7 @@ export default async function KitchenDetail({params,searchParams}:Props) {
   </div><div className="detail-grid">
     <Gallery item={item}/><Booking item={item}/>
     <div className="detail-content">
+      <PhotoTypes item={item}/>
       <section className="detail-section"><h2>去这里能做什么</h2><p>{item.intro}</p>
         <ol className="steps">{item.steps.map((step,i)=><li key={step}><span aria-hidden="true">{i+1}</span>{step}</li>)}</ol>
       </section>
