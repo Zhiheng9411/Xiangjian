@@ -1,5 +1,9 @@
 # 乡间一餐｜交互式网页原型
 
+## Next.js 游客端（0.43.0-rc.1）
+
+运行 `cd web`、`npm ci`、`npm run dev`，打开 http://127.0.0.1:3000 。独立厨房链接及支付预留见 [迁移和上线说明](docs/NEXT-VISITOR-DELIVERY.md)。下文仍适用于不依赖第三方包的旧原型。
+
 ## 游客端三页审核版（0.42.0-rc.2）
 - 运行 `npm start`（或 `node server.mjs`），打开 `http://127.0.0.1:4173/front/`。
 - `npm run review:visitor` 生成可离线打开的游客端单文件；`npm run test:visitor` 检查筛选、URL、收藏与评分规则。

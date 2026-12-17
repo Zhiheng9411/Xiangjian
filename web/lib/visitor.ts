@@ -1,0 +1,46 @@
+export type Kitchen = {
+  id: string; title: string; area: string; activity: string;
+  price: number; unit: string; photos: string[]; xy: number[]; count: number;
+  score?: number; intro: string; steps: string[];
+  reviews?: { name: string; score: number; note: string }[];
+};
+export type Search = Record<string, string | string[] | undefined>;
+export const scopes = { find: '/kitchens', saved: '/saved' } as const;
+export type Scope = keyof typeof scopes;
+
+export function readFilters(search: Search = {}) {
+  const first = (key: string) => typeof search[key] === 'string' ? search[key] : '';
+  return {
+    q: first('q').trim().slice(0, 80), area: first('area').trim().slice(0, 30),
+    view: first('view') === 'map' ? 'map' as const : 'cards' as const,
+    from: first('from') === 'saved' ? 'saved' as const : 'find' as const,
+  };
+}
+export type Filters = ReturnType<typeof readFilters>;
+export function filterKitchens(items: Kitchen[], {q,area}: Filters) {
+  const key = q.toLowerCase();
+  return items.filter(k => (!area || k.area === area) &&
+    (!key || [k.title,k.area,k.activity,k.intro].join(' ').toLowerCase().includes(key)));
+}
+export function detailPath(id: string) { return '/kitchens/' + encodeURIComponent(id); }
+export function listPath(scope: Scope, state: Partial<Filters> = {}) {
+  return withFilters(scopes[scope], state, false);
+}
+export function detailHref(id: string, scope: Scope, state: Partial<Filters> = {}) {
+  return withFilters(detailPath(id), {...state, from: scope}, true);
+}
+function withFilters(path: string, state: Partial<Filters>, detail: boolean) {
+  const query = new URLSearchParams();
+  if (state.area) query.set('area',state.area);
+  if (state.q) query.set('q',state.q);
+  if (state.view === 'map') query.set('view','map');
+  if (detail && state.from === 'saved') query.set('from','saved');
+  return path + (query.size ? '?' + query : '');
+}
+export const photo = (id: string) => '/visitor-assets/' + id + '.jpg';
+export const price = (item: Kitchen) => '¥' + new Intl.NumberFormat('zh-CN').format(item.price);
+export function rating(item: Kitchen) {
+  const count = Number.isInteger(item.count) && item.count > 0 ? item.count : 0;
+  const score = count >= 3 && item.score && item.score >= 1 && item.score <= 5 ? item.score.toFixed(1) : null;
+  return { score, label: count ? count + ' 条评价' : '暂无评价' };
+}
