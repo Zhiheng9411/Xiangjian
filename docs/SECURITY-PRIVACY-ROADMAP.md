@@ -6,7 +6,7 @@
 
 - 登录密码用带盐 scrypt；会话使用随机令牌，数据库存哈希，登录换会话、退出撤销；Cookie 上有 HttpOnly / SameSite，非回环通过 HTTPS 安全属性发送。普通注册不能授予主人或管理员权限。原有登录限流仍为单进程；另加可选 PostgreSQL 共享写入限额，默认关闭。真实 PostgreSQL 验证了跨连接配额；公网网关与可信代理仍需部署。
 - 写 API 检查同源；业务 JSON 有体积上限和字段校验，数据库使用参数化查询；访问厨房、预约、留言和媒体时服务端检查主体和资源关系，不信任按钮可见性或客户端角色。预约确认在数据库事务里扣名额，请求有幂等保护。
-- 照片：流式 multipart 约 9 MiB 上限、单文件 8 MiB、最多 2000 万像素，允许静态 JPEG/PNG/WebP。实际解码、方向校正、缩放与重新编码，不直接分发上传原件；输出最长边 1600px，最多 3 MiB。上传前后均核验厨房权限；五类各一张，补充图最多 10 张。未发布图片不匿名可读。现在图片仍写库，文件数限制不是账户配额。
+- 照片：流式 multipart 约 9 MiB 上限、单文件 8 MiB、最多 2000 万像素，允许静态 JPEG/PNG/WebP。实际解码、方向校正、缩放与重新编码，不直接分发上传原件；输出最长边 1600px，最多 3 MiB。上传前后均核验厨房权限；五类各一张，补充图最多 10 张。未发布图片不匿名可读。现在图片仍写库。解码前按账号限制每小时上传数量和原始字节数。待确认预约按账号限制总数，具体默认值见[后台指南](BUSINESS-BACKEND.md#预约过期与账号配额)。
 - 确认过的隐私边界：公开地图只标乡镇或公共集合点，不公开私人住址。预约内留言只给相关游客和厨房主人，普通管理员也不默认读会话。接待 CSV 不输出游客身份。
 
 ## P0：小规模外部试点之前必须落实
@@ -46,6 +46,6 @@
 
 ## P1：试点放量后
 
-补按 IP/类型的自适应低干扰规则、审核队列与失败重试、管理员操作审计与可撤销权限、反滥用看板、目录数据库分页、异步媒体扫描、成本上限与恢复演练。引流前先拿真实业务量调整配额；不要用模型替代权限及成本上限。
+补按 IP/类型的自适应低干扰规则、审核队列与失败重试、管理员操作审计与可撤销权限、反滥用看板、异步媒体扫描、成本上限与恢复演练。引流前先拿真实业务量调整配额；不要用模型替代权限及成本上限。
 
 参考：[OWASP 文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) · [OWASP API 资源消耗](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) · [OWASP 会话管理](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) · [OWASP 日志](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)。
