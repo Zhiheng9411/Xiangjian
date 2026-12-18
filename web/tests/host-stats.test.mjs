@@ -8,7 +8,7 @@ test('date filter is bounded and actual calendar dates only',()=>{
   assert.deepEqual(statsRange('2026-01-01','2026-01-30'),{from:'2026-01-01',to:'2026-01-30'});
 });
 test('CSV quotes fields, prevents formula evaluation and uses CRLF',()=>{
-  const csv=statsCsv([{title:' =HYPERLINK("bad")',slots:2,active_slots:1,max_seats:8,reserved_seats:2,pending:1,confirmed:1,completed:0,cancelled:0,rejected:0}]);
+  const csv=statsCsv([{title:' =HYPERLINK("bad")',slots:2,active_slots:1,max_seats:8,reserved_seats:2,pending:0,confirmed:1,completed:0,cancelled:0,rejected:0,expired:1}]);
   assert.match(csv,/"' =HYPERLINK\(""bad""\)"/);
   assert.equal(csv.split('\r\n').length,3);
   assert.throws(()=>statsRange('', '2026-01-30'),{status:400});
@@ -42,17 +42,17 @@ test('live PGlite aggregates slots once, bounds slot dates and excludes other ho
       ('two','two','other','Other hidden kitchen','published');
       INSERT INTO kitchen_members(kitchen_id,user_id,role) VALUES ('one','owner','owner'),('two','other','owner');
       INSERT INTO slots(id,kitchen_id,date_local,start_minute,capacity,reserved,active) VALUES
-      ('active','one','2026-01-01',720,8,2,true),('closed','one','2026-01-30',720,4,0,false),
-      ('after','one','2026-01-31',720,7,0,true),('private','two','2026-01-22',720,20,1,true);
+      ('active','one','2000-01-01',720,8,2,true),('closed','one','2000-01-30',720,4,0,false),
+      ('after','one','2000-01-31',720,7,0,true),('private','two','2000-01-22',720,20,1,true);
       INSERT INTO bookings(id,kitchen_id,slot_id,guest_id,mode,party,price_fen,status,idem_key) VALUES
       ('one-confirmed','one','active','guest','meal',2,1000,'confirmed','one-confirmed'),
       ('one-pending','one','active','guest','meal',1,1000,'pending','one-pending'),
       ('out-of-range','one','after','guest','meal',1,1000,'pending','out-of-range');
     `);
-    const range={from:'2026-01-01',to:'2026-01-30'};
+    const range={from:'2000-01-01',to:'2000-01-30'};
     const run=(sql,args)=>db.query(sql,args);
     const mine=await hostStats({id:'owner',role:'user'},range,false,run);
-    assert.deepEqual(mine,[{title:'Visible published kitchen',slots:2,active_slots:1,max_seats:12,reserved_seats:2,pending:1,confirmed:1,completed:0,cancelled:0,rejected:0}]);
+    assert.deepEqual(mine,[{title:'Visible published kitchen',slots:2,active_slots:1,max_seats:12,reserved_seats:2,pending:0,confirmed:1,completed:0,cancelled:0,rejected:0,expired:1}]);
     const all=await hostStats({id:'admin',role:'admin'},range,true,run);
     assert.equal(all.length,2);
     assert.doesNotMatch(statsCsv(all),/guest@example|Person not exported/);

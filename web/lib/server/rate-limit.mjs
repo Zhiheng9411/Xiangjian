@@ -118,3 +118,33 @@ export async function checkRateLimit(request,{policy=ratePolicy(request),env=pro
   await prune();
   return result;
 }
+
+function positiveLimit(name,fallback){
+  const n=Number(process.env[name]);
+  return Number.isSafeInteger(n)&&n>0?n:fallback;
+}
+export const pendingLimit=()=>positiveLimit('XJ_PENDING_LIMIT',20);
+
+// Charge accepted input before decoding, including replacements and invalid images.
+export async function chargeUpload(userId,bytes){
+  const maxFiles=positiveLimit('XJ_UPLOAD_HOURLY_FILES',60);
+  const maxBytes=positiveLimit('XJ_UPLOAD_HOURLY_BYTES',200*1024*1024);
+  const {rows}=await query(`
+    WITH stamp AS (SELECT floor(extract(epoch FROM clock_timestamp())/3600)::bigint AS hour),
+    charged AS (
+      INSERT INTO upload_usage AS u(user_id,hour_start,files,bytes)
+        SELECT $1,hour,1,$2::bigint FROM stamp WHERE $2::bigint<=$4::bigint
+      ON CONFLICT(user_id) DO UPDATE SET
+        files=CASE WHEN u.hour_start=excluded.hour_start THEN u.files+1 ELSE 1 END,
+        bytes=CASE WHEN u.hour_start=excluded.hour_start THEN u.bytes+excluded.bytes ELSE excluded.bytes END,
+        hour_start=excluded.hour_start
+      WHERE u.hour_start<excluded.hour_start OR (u.hour_start=excluded.hour_start
+        AND u.files<$3::bigint AND u.bytes+excluded.bytes<=$4::bigint)
+      RETURNING 1
+    )
+    SELECT EXISTS(SELECT 1 FROM charged) AS allowed,
+      greatest(1,ceil((hour+1)*3600-extract(epoch FROM clock_timestamp())))::int AS retry FROM stamp
+  `,[userId,bytes,maxFiles,maxBytes]);
+  if(!rows[0].allowed)return rows[0].retry;
+  return 0;
+}

@@ -17,7 +17,6 @@ function requireAdmin(actor) {
 
 async function canManage(find,actor,kitchenId) {
   if(!actor) return false;
-  if(actor.role==='admin') return true;
   return !!(await find('SELECT 1 FROM kitchen_members WHERE kitchen_id=$1 AND user_id=$2 AND role=\'owner\'',[kitchenId,actor.id])).rows.length;
 }
 export async function reviewPermission(actor,kitchenId) {
@@ -67,8 +66,10 @@ export async function moderateReview(actor,body) {
     if(review.moderated_at||review.status!=='published'||review.is_demo) throw new HttpError(409,'这条评价当前不公开。');
     if(action==='reply') {
       const note=noteOf(body?.note,600);
-      await tx.query('INSERT INTO review_replies(review_id,author_id,note) VALUES ($1,$2,$3)'
-        +' ON CONFLICT (review_id) DO UPDATE SET note=EXCLUDED.note,updated_at=now()',[reviewId,actor.id,note]);
+      const reply=await tx.query('INSERT INTO review_replies(review_id,author_id,note) VALUES ($1,$2,$3)'
+        +' ON CONFLICT (review_id) DO UPDATE SET note=EXCLUDED.note,updated_at=now()'
+        +' WHERE review_replies.author_id=EXCLUDED.author_id RETURNING review_id',[reviewId,actor.id,note]);
+      if(!reply.rows.length)throw new HttpError(403,'只能编辑自己发布的回复。');
       return {ok:true,reply:note};
     }
     const note=noteOf(body?.note,400);

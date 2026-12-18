@@ -19,7 +19,7 @@ await closeDb();
 const p=process.env.XJ_OWNER_TEST_PORT || '3328';
 const base='http://127.0.0.1:'+p;
 const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','-p',p],
-  {env:{...process.env,SITE_URL:base,XJ_PUBLIC_INDEX:'0',XJ_DEMO:'0',NEXT_TELEMETRY_DISABLED:'1'},
+  {env:{...process.env,XJ_UPLOAD_HOURLY_FILES:'5',SITE_URL:base,XJ_PUBLIC_INDEX:'0',XJ_DEMO:'0',NEXT_TELEMETRY_DISABLED:'1'},
     stdio:['ignore','pipe','pipe']});
 let logs='';for(const stream of [server.stdout,server.stderr])stream.on('data',chunk=>logs+=chunk);
 async function request(path,{method='GET',cookie,body}={},expected=200){
@@ -65,6 +65,10 @@ try {
     const {media}=await (await request(owner,{method:'POST',cookie:guest,body:data})).json();
     first??=media.id;
   }
+  const excess=new FormData();
+  excess.set('id',id);excess.set('kind','dish');excess.set('file',file,'fixture.jpg');
+  const limited=await request(owner,{method:'POST',cookie:guest,body:excess},429);
+  assert.ok(Number(limited.headers.get('Retry-After'))>0);
   await request('/api/media/'+first,{},404);
   const privatePhoto=await request('/api/media/'+first,{cookie:guest});
   assert.equal(privatePhoto.headers.get('content-type'),'image/webp');

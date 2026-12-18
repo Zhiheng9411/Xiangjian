@@ -7,7 +7,7 @@ import {hostStats,statsRange} from '../../../lib/server/host-stats.mjs';
 import {Shell} from '../../shell';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'接待统计',robots:{index:false,follow:false}};
-const fields={slots:'档期',active_slots:'开放档期',max_seats:'档期总名额',reserved_seats:'已占名额',pending:'待确认',confirmed:'已确认',completed:'已完成',cancelled:'已取消',rejected:'未接受'} as const;
+const fields={slots:'档期',active_slots:'开放档期',max_seats:'档期总名额',reserved_seats:'已占名额',pending:'待确认',confirmed:'已确认',completed:'已完成',cancelled:'已取消',rejected:'未接受',expired:'已过期'} as const;
 type Row={title:string}&Record<keyof typeof fields,number>;
 export default async function Stats({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
   const actor=await getActor();

@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {query,transaction} from './db.mjs';
+import {expirePending} from './booking.mjs';
 import {HttpError} from './http.mjs';
 
 const participants = "(b.guest_id=$2 OR EXISTS (SELECT 1 FROM kitchen_members km WHERE km.kitchen_id=b.kitchen_id AND km.user_id=$2 AND km.role='owner'))";
@@ -15,6 +16,7 @@ function actorId(actor) {
 
 export async function readBookingMessages(actor,id) {
   const params=[bookingId(id),actorId(actor)];
+  await expirePending(actor,id);
   // Authorization and history share a single statement and snapshot. No fallback based on admin role.
   const {rows}=await query(
     'SELECT b.id AS booking_id,b.status,k.title,m.id,m.body,m.created_at,m.mine,m.sender_name'
@@ -34,10 +36,15 @@ export async function sendBookingMessage(actor,input) {
   const id=bookingId(input?.bookingId),sender=actorId(actor);
   const body=typeof input?.body==='string'?input.body.trim():'';
   if(!body||[...body].length>1000||body.includes('\0'))throw new HttpError(400,'消息须为 1–1000 字。');
+  await expirePending(actor,id);
   return transaction(async tx=>{
-    const row=(await tx.query('SELECT b.status FROM bookings b WHERE b.id=$1 AND '+participants+' FOR UPDATE OF b',[id,sender])).rows[0];
+    const row=(await tx.query('SELECT b.status,b.slot_id FROM bookings b WHERE b.id=$1 AND '+participants+' FOR UPDATE OF b',[id,sender])).rows[0];
     if(!row)throw new HttpError(404,'找不到这个预约会话。');
     if(!open(row.status))throw new HttpError(409,'这条预约已结束，只能查看历史消息。');
+    if(row.status==='pending'){
+      const check=await tx.query("SELECT 1 FROM slots WHERE id=$1 AND date_local+start_minute*interval '1 minute'>clock_timestamp() AT TIME ZONE 'Asia/Shanghai'",[row.slot_id]);
+      if(!check.rows.length)throw new HttpError(409,'预约已过期，只能查看历史消息。');
+    }
     const {rows}=await tx.query("SELECT count(*)::int AS n FROM booking_messages WHERE booking_id=$1 AND sender_id=$2 AND created_at>clock_timestamp()-INTERVAL '1 minute'",[id,sender]);
     if(rows[0].n>=12)throw new HttpError(429,'发送太快，请稍等片刻。');
     const messageId=randomUUID();

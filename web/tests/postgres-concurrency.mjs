@@ -28,7 +28,7 @@ try{
   await db.migrate();
   await db.migrate();
   const history=await observer.query('SELECT version,checksum FROM xj_schema_migrations ORDER BY version');
-  assert.deepEqual(history.rows.map(row=>row.version),['001','002','003','004'],'Applying twice must record each migration once');
+  assert.deepEqual(history.rows.map(row=>row.version),['001','002','003','004','005'],'Applying twice must record each migration once');
   for(const row of history.rows)assert.match(row.checksum,/^[a-f0-9]{64}$/);
   const version=await observer.query("SELECT current_setting('server_version') AS version,inet_server_addr()::text AS address");
   assert.equal(version.rows[0].address,'127.0.0.1/32','Expected a real local PostgreSQL TCP connection');
@@ -44,6 +44,8 @@ try{
   const first=duplicates[0];
   const second=await booking.createBooking(guests[1],body);
   const entries=[first,second];
+  // The original slot is now larger than the republished kitchen.
+  await db.query('UPDATE slots SET capacity=6 WHERE id=$1',[slot.id]);
 
   // Keep the row locked on an independent database connection until both application
   // transactions actually attempt their guarded slot UPDATE from separate backends.
@@ -68,7 +70,7 @@ try{
   const winner=outcome.findIndex(item=>item.status==='fulfilled');
   assert.equal(outcome[1-winner].reason?.status,409);
   const stored=await observer.query('SELECT reserved,capacity FROM slots WHERE id=$1',[slot.id]);
-  assert.deepEqual(stored.rows[0],{reserved:2,capacity:3});
+  assert.deepEqual(stored.rows[0],{reserved:2,capacity:6});
   await Promise.all([1,2].map(()=>booking.updateBooking(guests[winner],{bookingId:entries[winner].id,status:'cancelled'})));
   assert.equal((await booking.readPublicSlots('k'))[0].remaining,3,'Repeated cancellation releases once');
   const active=entries[1-winner].id;
@@ -93,7 +95,21 @@ try{
   assert.equal(quota.filter(x=>x.allowed).length,3);
   assert.ok(quota.filter(x=>!x.allowed).every(x=>x.retryAfter>0&&x.retryAfter<=length));
   assert.deepEqual((await observer.query("SELECT hits FROM write_rate_limits WHERE bucket='race-limit:global'")).rows,[{hits:3}]);
-  console.log('PostgreSQL '+version.rows[0].version+' passed: migrations 001–004, distinct blocked backend PIDs, atomic reservation and rate limits, idempotent booking/cancel, rebooking, private messaging, and unique completed review.');
+  const spare=await booking.createSlot(owner,{kitchenId:'k',date:'2099-07-02',minute:720,capacity:3});
+  process.env.XJ_PENDING_LIMIT='1';
+  const competing=await Promise.allSettled([1,2,3].map(n=>booking.createBooking(guests[0],{
+    ...body,slotId:spare.id,idempotencyKey:'quota-'+n
+  })));
+  assert.equal(competing.filter(x=>x.status==='fulfilled').length,1);
+  assert.equal(competing.filter(x=>x.reason?.status===429).length,2);
+  const {chargeUpload}=await import('../lib/server/rate-limit.mjs');
+  process.env.XJ_UPLOAD_HOURLY_BYTES='100';
+  process.env.XJ_UPLOAD_HOURLY_FILES='3';
+  const uploads=await Promise.all(Array.from({length:6},()=>chargeUpload(owner.id,45)));
+  assert.equal(uploads.filter(retry=>retry===0).length,2);
+  assert.deepEqual((await db.query('SELECT files,bytes::int AS bytes FROM upload_usage')).rows,[{files:2,bytes:90}]);
+  console.log('Concurrent confirmations after capacity reduction, pending and upload quotas passed.');
+  console.log('PostgreSQL '+version.rows[0].version+' passed: migrations 001–005, distinct blocked backend PIDs, atomic reservation and rate limits, idempotent booking/cancel, rebooking, private messaging, and unique completed review.');
 }finally{
   if(inTxn)await blocker.query('ROLLBACK').catch(()=>{});
   if(race)await race;

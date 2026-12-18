@@ -1,5 +1,6 @@
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import { query, transaction } from './db.mjs';
+import { chargeUpload } from './rate-limit.mjs';
 import { HttpError } from './http.mjs';
 import { validKitchen, missingMedia, validKind, validModes, validPoint, validEmail, prepareImage } from './owner-rules.mjs';
 const fields='id,slug,title,area,province,intro,price_fen,capacity,modes,status,rejection_note,updated_at,public_lng,public_lat,public_crs';
@@ -45,6 +46,11 @@ export async function updateKitchen(actor,id,input) {
   return transaction(async tx=>{
     const k=await access(tx,actor,id);
     if(!editable.has(k.status))throw locked();
+    if(draft.capacity<k.capacity){
+      const conflict=await tx.query(`SELECT 1 FROM slots WHERE kitchen_id=$1 AND reserved>$2
+        AND date_local+start_minute*interval '1 minute'>clock_timestamp() AT TIME ZONE 'Asia/Shanghai' LIMIT 1`,[id,draft.capacity]);
+      if(conflict.rows.length)throw new HttpError(409,'未来档期已有确认人数超过新上限，请先协调已有预约。');
+    }
     await tx.query('UPDATE kitchens SET title=$2,area=$3,province=$4,intro=$5,price_fen=$6,capacity=$7,updated_at=CURRENT_TIMESTAMP WHERE id=$1',
       [id,draft.title,draft.area,draft.province,draft.intro,draft.priceFen,draft.capacity]);
     return true;
@@ -54,6 +60,10 @@ export async function uploadMedia(actor,id,kind,file) {
   if(!validKind(kind))throw new HttpError(400,'照片类别无效。');
   // Fail early if caller has no permissions, before decoding.
   await transaction(tx=>access(tx,actor,id).then(k=>{if(!editable.has(k.status))throw locked();}));
+  if(file instanceof Blob && file.size>0 && file.size<=8*1024*1024){
+    const retry=await chargeUpload(actor.id,file.size);
+    if(retry)throw new HttpError(429,'本小时上传数量或总大小已达上限，请下个整点再试。',{'Retry-After':String(retry)});
+  }
   let bytes;
   try {bytes=await prepareImage(file);}catch(e){if(e.ownerValidation)throw new HttpError(400,e.message);throw e;}
   return transaction(async tx=>{
@@ -121,8 +131,11 @@ export async function createInvite(actor,id,emailValue){
 export async function claimInvite(actor,token){
   if(typeof token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(token))throw new HttpError(400,'邀请链接无效。');
   return transaction(async tx=>{
-    const {rows}=await tx.query('UPDATE invites SET used_at=CURRENT_TIMESTAMP WHERE token_hash=$1 AND lower(email)=lower($2) AND used_at IS NULL AND expires_at>CURRENT_TIMESTAMP RETURNING kitchen_id',
-      [hashed(token),actor.email]);
+    // Use the same lock order as createInvite: kitchen, then invite.
+    const params=[hashed(token),actor.email];
+    const eligible="token_hash=$1 AND lower(email)=lower($2) AND used_at IS NULL AND expires_at>clock_timestamp()";
+    await tx.query('SELECT id FROM kitchens WHERE id=(SELECT kitchen_id FROM invites WHERE '+eligible+') FOR UPDATE',params);
+    const {rows}=await tx.query('UPDATE invites SET used_at=clock_timestamp() WHERE '+eligible+' RETURNING kitchen_id',params);
     if(!rows[0])throw new HttpError(409,'邀请已失效、已使用，或与当前登录邮箱不匹配。');
     await tx.query("INSERT INTO kitchen_members(kitchen_id,user_id,role) VALUES($1,$2,'owner') ON CONFLICT DO NOTHING",[rows[0].kitchen_id,actor.id]);
     return {kitchenId:rows[0].kitchen_id};

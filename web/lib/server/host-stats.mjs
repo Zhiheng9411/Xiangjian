@@ -1,3 +1,4 @@
+import {expirePending} from './booking.mjs';
 import {query} from './db.mjs';
 import {HttpError} from './http.mjs';
 function localDate(stamp){
@@ -16,20 +17,24 @@ export function statsRange(from,to){
   if(!Number.isFinite(days)||days<0||days>89)throw new HttpError(400,'请选择不超过 90 天的有效档期日期范围。');
   return {from,to};
 }
-const fields=['title','slots','active_slots','max_seats','reserved_seats','pending','confirmed','completed','cancelled','rejected'];
-const columns=['厨房','档期','开放档期','可接待名额','已占名额','待主人确认','已确认','已完成','已取消','未接受'];
+const fields=['title','slots','active_slots','max_seats','reserved_seats','pending','confirmed','completed','cancelled','rejected','expired'];
+const columns=['厨房','档期','开放档期','可接待名额','已占名额','待主人确认','已确认','已完成','已取消','未接受','已过期'];
 export async function hostStats(actor,{from,to},all=false,db=query) {
   if(!actor)throw new HttpError(401,'请先登录。');
   if(all&&actor.role!=='admin')throw new HttpError(403,'此统计仅管理员可访问。');
   const range=statsRange(from,to);
+  await expirePending(actor,null,db);
   const {rows}=await db(`
     WITH owned AS (
-      SELECT k.id,k.title FROM kitchens k
+      SELECT k.id,k.title,k.capacity FROM kitchens k
       WHERE NOT k.is_demo AND ($4::boolean OR EXISTS(
         SELECT 1 FROM kitchen_members m WHERE m.kitchen_id=k.id AND m.user_id=$3
       ))
     ), period AS (
-      SELECT s.id,s.kitchen_id,s.capacity,s.reserved,s.active FROM slots s
+      SELECT s.id,s.kitchen_id,
+        CASE WHEN s.date_local+s.start_minute*interval '1 minute'>CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Shanghai'
+          THEN LEAST(s.capacity,o.capacity) ELSE s.capacity END AS capacity,
+        s.reserved,s.active FROM slots s
       JOIN owned o ON o.id=s.kitchen_id
       WHERE s.date_local BETWEEN $1::date AND $2::date
     ), slots_count AS (
@@ -41,14 +46,15 @@ export async function hostStats(actor,{from,to},all=false,db=query) {
         count(*) FILTER (WHERE b.status='confirmed')::int AS confirmed,
         count(*) FILTER (WHERE b.status='completed')::int AS completed,
         count(*) FILTER (WHERE b.status='cancelled')::int AS cancelled,
-        count(*) FILTER (WHERE b.status='rejected')::int AS rejected
+        count(*) FILTER (WHERE b.status='rejected')::int AS rejected,
+        count(*) FILTER (WHERE b.status='expired')::int AS expired
       FROM period p JOIN bookings b ON b.slot_id=p.id GROUP BY p.kitchen_id
     )
     SELECT o.title,
       COALESCE(s.slots,0) AS slots,COALESCE(s.active_slots,0) AS active_slots,
       COALESCE(s.max_seats,0) AS max_seats,COALESCE(s.reserved_seats,0) AS reserved_seats,
       COALESCE(b.pending,0) AS pending,COALESCE(b.confirmed,0) AS confirmed,COALESCE(b.completed,0) AS completed,
-      COALESCE(b.cancelled,0) AS cancelled,COALESCE(b.rejected,0) AS rejected
+      COALESCE(b.cancelled,0) AS cancelled,COALESCE(b.rejected,0) AS rejected,COALESCE(b.expired,0) AS expired
     FROM owned o LEFT JOIN slots_count s ON s.kitchen_id=o.id LEFT JOIN booking_count b ON b.kitchen_id=o.id
     ORDER BY o.title,o.id`,[range.from,range.to,actor.id,all]);
   return rows;

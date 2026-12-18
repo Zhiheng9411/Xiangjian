@@ -58,6 +58,8 @@ export function Gallery({item}:{item:Kitchen}) {
 type AvailableSlot={id:string;date:string;minute:number;remaining:number};
 export function Booking({item}:{item:Kitchen}) {
   const [slots,setSlots]=useState<AvailableSlot[]|null>(null);
+  const [slotPage,setSlotPage]=useState(1);
+  const [moreSlots,setMoreSlots]=useState(false);
   const [slotId,setSlotId]=useState('');
   const [party,setParty]=useState('');
   const [summary,setSummary]=useState('');
@@ -68,12 +70,13 @@ export function Booking({item}:{item:Kitchen}) {
   useEffect(()=>{
     if(item.demo)return;
     const controller=new AbortController();
-    fetch('/api/slots?kitchen='+encodeURIComponent(item.id),{signal:controller.signal,cache:'no-store'})
+    setSlots(null);setSlotId('');setParty('');setFailed(false);setSummary('');
+    fetch('/api/slots?kitchen='+encodeURIComponent(item.id)+'&page='+slotPage,{signal:controller.signal,cache:'no-store'})
       .then(readJson)
-      .then(result=>{setSlots(result.slots);setFailed(false);})
+      .then(result=>{if(controller.signal.aborted)return;setMoreSlots(result.more);setSlots(result.slots);setFailed(false);})
       .catch(()=>{if(!controller.signal.aborted)setFailed(true);});
     return ()=>controller.abort();
-  },[item.id,item.demo]);
+  },[item.id,item.demo,slotPage]);
   const slot=slots?.find(value=>value.id===slotId);
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -126,6 +129,11 @@ export function Booking({item}:{item:Kitchen}) {
       <p className="booking-result" id="booking-result" role="status" hidden={!summary}>{summary}{loginUrl&&<> <a className="text-link" href={loginUrl}>去登录</a></>}
         {request.current?.done&&<> <a className="text-link" href="/trips">查看预约</a></>}</p>
     </form>}
+    {!item.demo&&slots&&(slotPage>1||moreSlots)&&<nav className="host-actions" aria-label="可预约档期分页">
+      <button type="button" className="button button-small" disabled={slotPage===1||busy} onClick={()=>setSlotPage(slotPage-1)}>上一页档期</button>
+      <span>第 {slotPage} 页</span>
+      <button type="button" className="button button-small" disabled={!moreSlots||busy} onClick={()=>setSlotPage(slotPage+1)}>下一页档期</button>
+    </nav>}
     <FavoriteButton id={item.id} title={item.title} expanded/>
     <div className="booking-photos"><h2>家庭厨房 · 5 类图片</h2><ul>
       {photoKinds.map(({id,label})=><li key={id}><a className={item.categoryPhotos?.[id]?'':'muted'}

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 type Notice={id:string;event:string;is_host:boolean;read_at:string|null;created_at:string;title:string};
-const guestLabels:Record<string,string>={pending:'预约请求已提交',confirmed:'主人已确认预约',rejected:'预约未被接受',cancelled:'预约已取消',completed:'到访已完成，可以评价'};
+const guestLabels:Record<string,string>={pending:'预约请求已提交',confirmed:'主人已确认预约',rejected:'预约未被接受',expired:'预约到时未确认，已过期',cancelled:'预约已取消',completed:'到访已完成，可以评价'};
 const hostLabels:Record<string,string>={...guestLabels,pending:'收到新的预约申请',confirmed:'已确认一笔预约',completed:'预约已标记完成'};
 export function NoticeList() {
   const [rows,setRows]=useState<Notice[]|null>(null);
