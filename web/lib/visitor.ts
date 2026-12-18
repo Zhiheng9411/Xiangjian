@@ -10,6 +10,7 @@ export type Kitchen = {
   reviews?: { id?:string; name: string; score: number; note: string; reply?:string }[];
 };
 export type Search = Record<string, string | string[] | undefined>;
+export const pageSize=24;
 export const scopes = { find: '/kitchens', saved: '/saved' } as const;
 export type Scope = keyof typeof scopes;
 
@@ -17,6 +18,7 @@ export function readFilters(search: Search = {}) {
   const first = (key: string) => typeof search[key] === 'string' ? search[key] : '';
   const province=provinceCode(first('province'));
   return {
+    ...(/^[1-9]\d{0,5}$/.test(first('page'))?{page:Number(first('page'))}:{}),
     province, q: first('q').trim().slice(0, 80), area: first('area').trim().slice(0, 30),
     view: first('view') === 'map' && !!province ? 'map' as const : 'cards' as const,
     from: first('from') === 'saved' ? 'saved' as const : 'find' as const,
@@ -41,6 +43,7 @@ function withFilters(path: string, state: Partial<Filters>, detail: boolean) {
   if (state.area) query.set('area',state.area);
   if (state.q) query.set('q',state.q);
   if (state.view === 'map' && state.province) query.set('view','map');
+  if (state.page && state.page>1) query.set('page',String(state.page));
   if (detail && state.from === 'saved') query.set('from','saved');
   return path + (query.size ? '?' + query : '');
 }

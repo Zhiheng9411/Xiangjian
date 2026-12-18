@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import { FavoriteButton } from './interactions';
 import {provinces} from '../lib/provinces';
 import {canShowDemoMap,demoPoint,type DemoMapModel} from '../lib/map-contract';
-import { detailHref, listPath, photo, price, rating, scopes, type Filters, type Kitchen, type Scope } from '../lib/visitor';
+import { pageSize,detailHref, listPath, photo, price, rating, scopes, type Filters, type Kitchen, type Scope } from '../lib/visitor';
 
 export function Picture({id,alt,className,eager=false}:{id:string;alt:string;className?:string;eager?:boolean}) {
   return <img src={photo(id)} alt={alt} className={className} width={800} height={540}
@@ -51,10 +51,11 @@ function DemoMap({items,scope,state}:{items:Kitchen[];scope:Scope;state:Filters}
     })}<span className="map-note">示意地图 · 不用于导航</span>
   </section>;
 }
-export function Results({items,state,scope,noFavorites=false}:{
-  items:Kitchen[];state:Filters;scope:Scope;noFavorites?:boolean
+export function Results({items,state,scope,total=items.length,noFavorites=false}:{
+  items:Kitchen[];state:Filters;scope:Scope;noFavorites?:boolean;total?:number
 }) {
   const clear = listPath(scope);
+  const page=state.page||1;
   return <>
     <h1 id="page-title">{scope==='saved'?'收藏的厨房':'找厨房'}</h1>
     <div className="search-controls"><form action={scopes[scope]} role="search" key={state.province+'|'+state.q+'|'+state.view}>
@@ -68,7 +69,7 @@ export function Results({items,state,scope,noFavorites=false}:{
       {(['cards','map'] as const).map(view=><Link key={view} href={listPath(scope,{...state,view})}
         aria-current={view===state.view?'true':undefined}>{view==='cards'?'列表':'地图'}</Link>)}
     </nav>}</div>
-    <div className="result-bar"><strong>{items.length} 家厨房</strong>
+    <div className="result-bar"><strong>{total} 家厨房</strong>
       {(state.province||state.area||state.q) && <Link className="text-link" href={clear}>清除筛选</Link>}
     </div>
     {!items.length ? <div className="empty"><h2>{noFavorites?'还没有收藏的厨房':'没有找到匹配的厨房'}</h2>
@@ -77,5 +78,10 @@ export function Results({items,state,scope,noFavorites=false}:{
     </div> : state.view==='map' ? <div className="map-layout">
       <Cards items={items} scope={scope} state={state}/>{items.some(k=>k.demo) ? <DemoMap items={items} scope={scope} state={state}/> : <GeographicPanel items={items} scope={scope} state={state}/>}
     </div> : <Cards items={items} scope={scope} state={state}/>}
+    {(page>1||page*pageSize<total)&&<nav className="result-bar" aria-label="厨房分页">
+      {page>1&&<Link className="button button-small" href={listPath(scope,{...state,page:page-1})}>上一页</Link>}
+      <span>第 {page} 页</span>
+      {page*pageSize<total&&<Link className="button button-small" href={listPath(scope,{...state,page:page+1})}>下一页</Link>}
+    </nav>}
   </>;
 }

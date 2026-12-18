@@ -5,8 +5,9 @@ import {cny,checkoutEnabled} from '../lib/payment-contract.ts';
 import {siteUrl} from '../lib/site-url.ts';
 
 test('detail URLs preserve browse state and escape filters',()=>{
-  const f=readFilters({q:' 豆花 & 茶 ',area:'都江堰',province:'CN-SC',view:'map',from:'saved'});
+  const f=readFilters({page:'3',q:' 豆花 & 茶 ',area:'都江堰',province:'CN-SC',view:'map',from:'saved'});
   const url=new URL(detailHref('tofu', 'saved', f),'https://example.com');
+  assert.equal(url.searchParams.get('page'),'3');
   assert.equal(url.pathname,'/kitchens/tofu');
   assert.equal(url.searchParams.get('q'),'豆花 & 茶');
   assert.equal(url.searchParams.get('from'),'saved');

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:net';
 import { spawn } from 'node:child_process';
+import {pathToFileURL} from 'node:url';
 import { once } from 'node:events';
 import { setTimeout as wait } from 'node:timers/promises';
 import { hashPassword } from '../lib/server/auth-credentials.mjs';
@@ -25,6 +26,11 @@ for (const kind of ['kitchen','surroundings','ingredients','cooking','dish']) aw
 await query("INSERT INTO slots(id,kitchen_id,date_local,start_minute,capacity,reserved) VALUES ('old-slot','http-k', '2000-01-01', 720, 3,1)");
 await query("INSERT INTO bookings(id,kitchen_id,slot_id,guest_id,mode,party,price_fen,status,idem_key) VALUES ('old-visit','http-k','old-slot','guest','meal',1,9800,'confirmed','old')");
 await query("UPDATE users SET role='admin' WHERE id='admin'");
+await query("INSERT INTO kitchens(id,slug,title,status,creator_id,modes) SELECT 'new'||n,'new'||n,'New '||n,'published','owner',ARRAY['meal'] FROM generate_series(1,101) n");
+await query("INSERT INTO kitchen_media(id,kitchen_id,kind,mime,bytes) SELECT 'new'||n||m.kind,'new'||n,m.kind,m.mime,m.bytes FROM generate_series(1,101) n CROSS JOIN kitchen_media m WHERE m.kitchen_id='http-k'");
+await query("INSERT INTO slots(id,kitchen_id,date_local,start_minute,capacity,reserved) VALUES ('legacy-slot','http-k','2000-01-02',720,3,1)");
+await query("INSERT INTO bookings(id,kitchen_id,slot_id,guest_id,mode,party,price_fen,status,idem_key) VALUES ('self','http-k','legacy-slot','owner','meal',1,9800,'completed','self')");
+await query("INSERT INTO reviews(id,booking_id,kitchen_id,guest_id,score,note) VALUES ('self','self','http-k','owner',5,'Legacy self review')");
 await closeDb();
 const probe=createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');
 const port=probe.address().port;
@@ -55,7 +61,15 @@ try{
   const [{cookie:owner},{cookie:guest},{cookie:other},{cookie:admin}]=await Promise.all(['owner','guest','other','admin'].map(id=>
     call('/api/auth/login',200,{method:'POST',data:{email:id+'@example.test',password}})));
   assert.ok(owner&&guest&&other&&admin);
+  const search=await call('/kitchens?q=HTTP%20Kitchen',200);
+  assert.match(search,/href="\/kitchens\/http-k/);
+  await call('/api/favorites',200,{method:'PUT',cookie:guest,data:{id:'http-k',saved:true}});
+  const saved=await call('/saved',200,{cookie:guest});
+  assert.match(saved,/HTTP Kitchen/);
   await call('/api/bookings',401);
+  await call('/api/bookings',403,{cookie:owner,method:'POST',data:{
+    kitchenId:'http-k',slotId:'old-slot',party:1,mode:'meal',idempotencyKey:'own-visit'
+  }});
   await call('/api/reviews',403,{cookie:guest,origin:'https://other.example',method:'POST',data:{bookingId:'old-visit',score:5,note:'test'}});
   await call('/api/reviews',409,{cookie:guest,method:'POST',data:{bookingId:'old-visit',score:5,note:'test'}});
   await call('/api/bookings',200,{cookie:owner,method:'PATCH',data:{bookingId:'old-visit',status:'completed'}});
@@ -68,6 +82,7 @@ try{
   await call(moderation,200,{cookie:owner,method:'POST',data:{action:'report',reviewId:review.id,note:'Private reason 4127'}});
   assert.equal((await call(moderation,200,{cookie:admin})).reports[0].reason,'Private reason 4127');
   const open=await call('/kitchens/http-k',200);
+  assert.doesNotMatch(open,/Legacy self review/);
   assert.match(open,/Public guest review 9481/);
   assert.match(open,/Public owner reply 9283/);
   assert.doesNotMatch(open,/Private reason 4127/);
@@ -102,7 +117,7 @@ try{
   await change(second.id,'confirmed',200,owner);
   assert.equal((await call('/api/slots?kitchen=http-k',200)).slots[0].remaining,1);
   assert.equal((await call('/api/bookings',200,{cookie:other})).guest[0].status,'confirmed');
-  assert.equal((await call('/api/bookings',200,{cookie:owner})).managed.length,3);
+  assert.equal((await call('/api/bookings',200,{cookie:owner})).managed.length,4);
   const inbox = (await call('/api/notifications',200,{cookie:other})).notifications;
   assert.deepEqual(inbox.map(n=>n.event),['confirmed','pending']);
   assert.equal(inbox.some(n=>n.is_host),false);
@@ -118,6 +133,41 @@ try{
   assert.deepEqual((await call(reportPath,200,{cookie:other})).rows,[]);
   await call(reportPath+'&scope=admin',403,{cookie:guest});
   assert.match(await call(reportPath+'&format=csv',200,{cookie:owner}),/HTTP Kitchen/);
+  const savedPage=await call('/api/favorites',200,{cookie:guest,method:'POST',data:{ids:['new1']}});
+  assert.deepEqual(savedPage.items.map(k=>k.id),['http-k']);
+  const local=await call('/api/favorites',200,{method:'POST',data:{ids:['new1','http-k']}});
+  assert.equal(local.total,2);
+  await call('/api/bookings?managed=0',400,{cookie:owner});
+  await call('/api/slots?kitchen=http-k&page=-1',400);
+  if(process.env.XJ_PLAYWRIGHT_PATH){
+    const {chromium}=await import(pathToFileURL(process.env.XJ_PLAYWRIGHT_PATH).href);
+    const browser=await chromium.launch({headless:true,executablePath:process.env.XJ_CHROME});
+    try{
+      const context=await browser.newContext({viewport:{width:390,height:844}});
+      const [name,value]=guest.split('=');
+      await context.addCookies([{name,value,url:base}]);
+      const page=await context.newPage();
+      page.setDefaultTimeout(8000);
+      const errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(base+'/saved',{waitUntil:'networkidle'});
+      await page.getByRole('heading',{name:'HTTP Kitchen',exact:true}).waitFor();
+      await page.getByRole('button',{name:'取消收藏HTTP Kitchen'}).click();
+      await page.getByText('还没有收藏的厨房').waitFor();
+      await page.goto(base+'/kitchens?page=5',{waitUntil:'networkidle'});
+      await page.getByRole('link',{name:'上一页',exact:true}).waitFor();
+      await page.locator('.card-hit').filter({hasText:'HTTP Kitchen'}).click();
+      await page.getByRole('link',{name:/返回厨房列表/}).click();
+      await page.waitForURL(u=>u.pathname==='/kitchens'&&u.searchParams.get('page')==='5');
+      await context.clearCookies();
+      await page.goto(base+'/kitchens?q=HTTP',{waitUntil:'networkidle'});
+      await page.getByRole('button',{name:'收藏HTTP Kitchen',exact:true}).click();
+      await page.goto(base+'/saved',{waitUntil:'networkidle'});
+      await page.getByRole('heading',{name:'HTTP Kitchen',exact:true}).waitFor();
+      assert.deepEqual(errors,[]);
+      console.log('Browser passed: account and local favourites, removal, page 5 and return state.');
+    }finally{await browser.close();}
+  }
   console.log('Booking HTTP passed: authenticated guest/owner, slot visibility, replay, oversell prevention, cancel, completion, single review and private moderation.');
 } finally {
   if(server.exitCode===null){const ended=once(server,'exit');server.kill();await ended;}
