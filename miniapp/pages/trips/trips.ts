@@ -1,5 +1,5 @@
 import { ensureLogin, getToken, logout, request } from '../../utils/api';
-import { formatPrice, formatSlot, modeLabels, statusLabels } from '../../utils/format';
+import { countdown, formatPrice, formatSlot, modeLabels, paymentLabels, statusLabels } from '../../utils/format';
 
 interface TripResponse {
   items: any[];
@@ -15,6 +15,7 @@ Page({
     error: '',
     needLogin: false,
     actioning: '',
+    host: false,
   },
 
   onShow() {
@@ -44,6 +45,9 @@ Page({
         modeLabel: modeLabels[trip.mode] || trip.mode,
         slotText: formatSlot(trip.slot.date, trip.slot.minute),
         priceText: formatPrice(trip.priceFen),
+        depositText: trip.depositFen ? formatPrice(trip.depositFen) : '',
+        paymentLabel: paymentLabels[trip.paymentStatus] || '',
+        deadlineText: trip.payDeadline ? countdown(trip.payDeadline) : '',
       }));
       this.setData({
         items: reset ? mapped : this.data.items.concat(mapped),
@@ -51,6 +55,7 @@ Page({
         more: result.more,
         loading: false,
       });
+      if (reset) this.loadHostFlag();
     } catch (error: any) {
       if (error.status === 401) {
         this.setData({ needLogin: true, loading: false, items: [], more: false, error: '' });
@@ -106,6 +111,24 @@ Page({
         }
       },
     });
+  },
+
+  async loadHostFlag() {
+    try {
+      const session = await request<{ host: boolean }>('/api/mini/v1/auth/session', { auth: true });
+      this.setData({ host: !!session.host });
+    } catch {
+      this.setData({ host: false });
+    }
+  },
+
+  goPay(e: any) {
+    const id = e.currentTarget.dataset.id;
+    wx.navigateTo({ url: '/pages/pay/pay?bookingId=' + encodeURIComponent(id) });
+  },
+
+  openHost() {
+    wx.navigateTo({ url: '/pages/host/host' });
   },
 
   openReview(e: any) {

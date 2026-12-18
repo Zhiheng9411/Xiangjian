@@ -50,7 +50,40 @@
 .trip-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
   margin-top: 16rpx;
+}
+
+.host-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.payment-line {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+}
+
+.payment-due {
+  color: #9a5a12;
+}
+
+.payment-paid {
+  color: #176b43;
+}
+
+.payment-refunded,
+.payment-partially_refunded {
+  color: #66736d;
+}
+
+.pay-btn {
+  color: #fff;
+  background: #2f7d57;
 }
 
 .small-btn {

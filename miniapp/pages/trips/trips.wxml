@@ -9,6 +9,11 @@
   </view>
 
   <block wx:else>
+    <view wx:if="{{host}}" class="card host-entry" bindtap="openHost">
+      <text class="title">主人经营入口</text>
+      <text class="muted">确认、拒绝和完成预约 →</text>
+    </view>
+
     <view wx:if="{{items.length === 0 && !loading}}" class="empty">
       <view>还没有预约。</view>
       <button class="btn btn-secondary empty-btn" bindtap="openIndex">去找一家厨房</button>
@@ -20,8 +25,12 @@
         <text class="status status-{{item.status}}">{{item.statusLabel}}</text>
       </view>
       <view class="trip-line">{{item.slotText}} · {{item.party}} 人 · {{item.modeLabel}}</view>
-      <view class="muted">参考价 {{item.priceText}}，平台不收费。</view>
+      <view class="muted">参考价 {{item.priceText}}<text wx:if="{{item.depositText}}"> · 定金 {{item.depositText}}</text></view>
+      <view wx:if="{{item.paymentLabel}}" class="payment-line payment-{{item.paymentStatus}}">
+        {{item.paymentLabel}}<text wx:if="{{item.canPay && item.deadlineText}}"> · 剩余 {{item.deadlineText}}</text>
+      </view>
       <view class="trip-actions">
+        <button wx:if="{{item.canPay}}" class="btn small-btn pay-btn" size="mini" data-id="{{item.id}}" bindtap="goPay">去支付</button>
         <button wx:if="{{item.canCancel}}" class="btn btn-secondary small-btn" size="mini" data-id="{{item.id}}" bindtap="cancelTrip" loading="{{actioning === item.id}}" disabled="{{actioning !== ''}}">取消预约</button>
         <button wx:if="{{item.canReview}}" class="btn small-btn" size="mini" data-id="{{item.id}}" bindtap="openReview">评价这次到访</button>
         <text wx:if="{{item.reviewed}}" class="muted">已评价</text>

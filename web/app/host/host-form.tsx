@@ -4,7 +4,8 @@ import {photoKinds,experienceModes,type ExperienceMode,type PhotoKind} from '../
 import {provinces,type ProvinceCode} from '../../lib/provinces';
 
 type Media={id:string;kind:PhotoKind|'extra'};
-export type ManagedKitchen={id:string;slug:string;title:string;area:string;province:ProvinceCode;intro:string;price_fen:number;capacity:number;modes:ExperienceMode[];status:string;rejection_note:string|null;public_lng?:number|null;public_lat?:number|null;public_crs?:'gcj02'|'wgs84'|null;media:Media[]};
+export type DepositMode='none'|'fixed'|'percent';
+export type ManagedKitchen={id:string;slug:string;title:string;area:string;province:ProvinceCode;intro:string;price_fen:number;capacity:number;modes:ExperienceMode[];status:string;rejection_note:string|null;public_lng?:number|null;public_lat?:number|null;public_crs?:'gcj02'|'wgs84'|null;deposit_mode?:DepositMode;deposit_value?:number;media:Media[]};
 const states:Record<string,string>={draft:'草稿',submitted:'待审核',published:'已发布',rejected:'已退回',archived:'已归档'};
 type Fields={title:string;area:string;province:ProvinceCode;intro:string;price:string;capacity:string};
 const defaults:Fields={title:'',area:'',province:'CN-SC',intro:'',price:'',capacity:''};
@@ -88,7 +89,7 @@ function PoiPicker({apply}:{apply:(point:PoiSuggestion)=>void}){
     <p className="muted">地点数据来自高德地图；只搜索公共地标，不输入家庭地址。</p>
   </div>;
 }
-export function HostForm({initial,admin=false}:{initial:ManagedKitchen[];admin?:boolean}) {
+export function HostForm({initial,admin=false,paymentEnabled=false}:{initial:ManagedKitchen[];admin?:boolean;paymentEnabled?:boolean}) {
   const [kitchens,setKitchens]=useState(initial);
   const [current,setCurrent]=useState<ManagedKitchen|null>(null);
   const [fields,setFields]=useState<Fields>(defaults);
@@ -100,6 +101,9 @@ export function HostForm({initial,admin=false}:{initial:ManagedKitchen[];admin?:
   const [lng,setLng]=useState('');
   const [lat,setLat]=useState('');
   const [crs,setCrs]=useState('gcj02');
+  const [depositMode,setDepositMode]=useState<DepositMode>('percent');
+  const [depositValue,setDepositValue]=useState('30');
+  const [depositBusy,setDepositBusy]=useState(false);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
   const [error,setError]=useState('');
@@ -110,6 +114,9 @@ export function HostForm({initial,admin=false}:{initial:ManagedKitchen[];admin?:
     setCurrent(item);setFields(item?format(item):defaults);setFiles({});setMode(item?.modes||[]);
     setNote('');setInvite('');setEmail('');setMessage('');setError('');
     setLng(item?.public_lng==null?'':String(item.public_lng));setLat(item?.public_lat==null?'':String(item.public_lat));setCrs(item?.public_crs||'gcj02');
+    const mode=item?.deposit_mode||'percent';
+    setDepositMode(mode);
+    setDepositValue(!item||mode==='none'?'':String((item.deposit_value||0)/(mode==='fixed'?100:100)));
   }
   function record(k:ManagedKitchen){
     setCurrent(k);
@@ -172,6 +179,31 @@ export function HostForm({initial,admin=false}:{initial:ManagedKitchen[];admin?:
     }catch(e){setError((e as Error).message);}
     finally{setBusy(false);}
   }
+  async function saveDeposit(){
+    if(!current||depositBusy)return;
+    let normalizedValue=0;
+    if(depositMode!=='none'){
+      const input=Number(depositValue);
+      if(!Number.isFinite(input)||input<=0){
+        setError(depositMode==='fixed'?'请输入大于 0 的固定定金金额。':'请输入大于 0 的定金比例。');
+        return;
+      }
+      if(depositMode==='fixed'){
+        if(input>99999.99){setError('固定定金不能超过 99999.99 元。');return;}
+        normalizedValue=Math.round(input*100);
+      }else{
+        if(input>100){setError('定金比例不能超过 100%。');return;}
+        normalizedValue=Math.round(input*100);
+      }
+    }
+    setDepositBusy(true);setError('');setMessage('');
+    try{
+      const result=await post({action:'deposit',id:current.id,depositMode,depositValue:normalizedValue}) as {policy:{deposit_mode:DepositMode;deposit_value:number}};
+      record({...current,...result.policy});
+      setMessage('定金规则已保存。');
+    }catch(e){setError((e as Error).message);}
+    finally{setDepositBusy(false);}
+  }
   function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();void persist(e.currentTarget,true);}
   return <>
     <section className="host-card" style={{marginTop:20}} aria-label="厨房记录">
@@ -193,6 +225,27 @@ export function HostForm({initial,admin=false}:{initial:ManagedKitchen[];admin?:
           <label>每桌最多接待（人）<input required type="number" min="1" max="50" step="1" disabled={disabled} value={fields.capacity} onChange={e=>field('capacity',e.target.value)}/></label>
         </div>
       </section>
+      {current&&<section className="host-card" aria-labelledby="host-deposit">
+        <h2 id="host-deposit">预约定金</h2>
+        <p className="muted">游客提交预约时先支付定金，主人确认后进入接待流程。当前版本使用平台模拟担保账本，不发生真实资金结算。</p>
+        {!paymentEnabled&&<p role="note">站点尚未开启在线支付；这里可以先保存规则，支付开关开启后对新预约生效。</p>}
+        <div className="host-fields">
+          <label>定金方式
+            <select value={depositMode} disabled={depositBusy} onChange={e=>setDepositMode(e.target.value as DepositMode)}>
+              <option value="percent">按参考餐费比例</option>
+              <option value="fixed">固定金额</option>
+              <option value="none">不收定金</option>
+            </select>
+          </label>
+          {depositMode==='percent'&&<label>定金比例（%）
+            <input type="number" min="1" max="100" step="1" value={depositValue} disabled={depositBusy} onChange={e=>setDepositValue(e.target.value)}/>
+          </label>}
+          {depositMode==='fixed'&&<label>每单定金（元）
+            <input type="number" min="0.01" max="99999.99" step="0.01" value={depositValue} disabled={depositBusy} onChange={e=>setDepositValue(e.target.value)}/>
+          </label>}
+        </div>
+        <div className="host-actions"><button type="button" className="button" disabled={depositBusy} onClick={()=>void saveDeposit()}>{depositBusy?'正在保存…':'保存定金规则'}</button></div>
+      </section>}
       <section className="host-card" aria-labelledby="host-photos"><h2 id="host-photos">厨房照片 <small className="muted">{5-missing.length} / 5 类</small></h2>
         <div className="host-upload-grid">{photoKinds.map(kind=><PhotoInput key={kind.id} {...kind} file={files[kind.id]}
           existing={byKind[kind.id]} disabled={disabled} onFile={file=>choose(kind.id,file)} onRemove={()=>void remove(kind.id,byKind[kind.id])}/>)}

@@ -1,0 +1,28 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="empty">正在加载支付信息…</view>
+  <view wx:elif="{{error}}" class="card">
+    <view class="error-box">{{error}}</view>
+    <button class="btn btn-secondary" bindtap="openTrips">返回我的预约</button>
+  </view>
+
+  <view wx:elif="{{payment}}" class="card pay-card">
+    <view class="title">预约定金</view>
+    <view class="amount">{{amountText}}</view>
+
+    <view wx:if="{{payment.status === 'pending'}}" class="muted">
+      请在 {{deadlineText}} 内完成支付；超时后预约请求会关闭。
+    </view>
+    <view wx:elif="{{payment.status === 'paid'}}" class="status-paid">已支付，资金由平台模拟托管，主人确认后计入接待安排。</view>
+    <view wx:elif="{{payment.status === 'closed'}}" class="muted">支付已超时关闭，未产生扣款。</view>
+    <view wx:elif="{{payment.status === 'refunded'}}" class="status-refunded">定金已全额退回。</view>
+    <view wx:elif="{{payment.status === 'partially_refunded'}}" class="status-refunded">已退款 {{refundedText}}，其余金额按取消规则处理。</view>
+
+    <view wx:if="{{payment.canPay && payment.mock}}" class="actions">
+      <button class="btn submit" loading="{{paying}}" disabled="{{paying}}" bindtap="mockPay">模拟支付成功</button>
+      <view class="muted center">当前为开发环境模拟渠道，不会产生真实扣款。</view>
+    </view>
+    <view wx:elif="{{payment.canPay && !payment.mock}}" class="muted">真实微信支付尚未开通。</view>
+
+    <button class="btn btn-secondary" bindtap="openTrips">返回我的预约</button>
+  </view>
+</view>

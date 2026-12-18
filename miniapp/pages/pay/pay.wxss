@@ -1,0 +1,23 @@
+.pay-card {
+  text-align: center;
+  padding: 32rpx 28rpx;
+}
+.amount {
+  font-size: 64rpx;
+  font-weight: 700;
+  margin: 24rpx 0;
+}
+.actions {
+  margin: 32rpx 0 20rpx;
+}
+.status-paid,
+.status-refunded {
+  margin: 20rpx 0;
+  line-height: 1.6;
+}
+.status-paid {
+  color: #176b43;
+}
+.status-refunded {
+  color: #9a5a12;
+}

@@ -1,6 +1,7 @@
 import { requireActor } from '../../../lib/server/auth.mjs';
 import { api, HttpError, jsonBody } from '../../../lib/server/http.mjs';
 import { claimInvite, createInvite, createKitchen, listKitchens, moveKitchen, removeMedia, updateKitchen, uploadMedia } from '../../../lib/server/owner.mjs';
+import { updateKitchenDepositPolicy } from '../../../lib/server/payments.mjs';
 export const runtime='nodejs';
 async function boundedForm(request, content) {
   const reader=request.body?.getReader();
@@ -44,6 +45,7 @@ export const POST=request=>api(request,async()=>{
   if(action==='claim')return Response.json(await claimInvite(actor,body.token));
   if(typeof id!=='string')throw new HttpError(400,'缺少厨房 ID。');
   if(action==='update')return Response.json({saved:await updateKitchen(actor,id,body)});
+  if(action==='deposit')return Response.json({policy:await updateKitchenDepositPolicy(actor,id,body)});
   if(action==='remove')return Response.json({removed:await removeMedia(actor,id,body.mediaId)});
   if(action==='invite')return Response.json(await createInvite(actor,id,body.email),{headers:{'Cache-Control':'no-store'}});
   if(['submit','publish','reject','unpublish'].includes(action))return Response.json(await moveKitchen(actor,id,action,body));

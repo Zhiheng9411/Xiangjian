@@ -13,7 +13,7 @@ test('baseline persists and migration re-runs do not modify existing data',async
   try{
     await db.migrate();
     const before=(await db.query('select version, checksum, applied_at from xj_schema_migrations order by version')).rows;
-    assert.deepEqual(before.map(row=>row.version),['001','002','003','004','005','006']);
+    assert.deepEqual(before.map(row=>row.version),['001','002','003','004','005','006','007']);
     await db.query("INSERT INTO users(id,email,display_name,password_hash) VALUES ('saved','local@example.test','Test','fixture')");
     await db.migrate();
     assert.deepEqual((await db.query('select version, checksum, applied_at from xj_schema_migrations order by version')).rows,before);

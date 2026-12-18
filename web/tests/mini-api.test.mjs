@@ -129,8 +129,8 @@ test('mini DTO whitelists public fields and builds absolute media URLs',()=>{
   const detail=toMiniKitchen(kitchen,'https://api.example.com',true);
   assert.equal(detail.reviews.length,1);
   assert.deepEqual(detail.reviews[0],{id:'r1',name:'Guest',score:5,note:'Nice',reply:'Thanks'});
-  const trip=toMiniTrip({id:'b1',status:'pending',mode:'meal',party:2,price_fen:6800,title:'Kitchen',slug:'k1',date:'2099-08-01',start_minute:720,guest_id:'hidden',reviewed:false});
-  assert.deepEqual(trip,{id:'b1',status:'pending',mode:'meal',party:2,priceFen:6800,kitchen:{title:'Kitchen',slug:'k1'},slot:{date:'2099-08-01',minute:720},reviewed:false,canCancel:true,canReview:false});
+  const trip=toMiniTrip({id:'b1',status:'pending',mode:'meal',party:2,price_fen:6800,title:'Kitchen',slug:'k1',date:'2099-08-01',start_minute:720,guest_id:'hidden',reviewed:false,payment_status:'none',deposit_amount_fen:0,paid_amount_fen:0,pay_deadline:null});
+  assert.deepEqual(trip,{id:'b1',status:'pending',mode:'meal',party:2,priceFen:6800,depositFen:0,paidFen:0,paymentStatus:'none',payDeadline:null,kitchen:{title:'Kitchen',slug:'k1'},slot:{date:'2099-08-01',minute:720},reviewed:false,canCancel:true,canPay:false,canReview:false});
   assert.equal('guest_id' in trip,false);
 });
 

@@ -28,6 +28,7 @@ Page({
     modes: [] as any[],
     submitting: false,
     notice: '',
+    depositText: '提交后待主人确认，不在线收费。',
   },
 
   idemKey: '',
@@ -47,6 +48,9 @@ Page({
         { auth: false }
       );
       const kitchen = result.kitchen;
+      const depositText = kitchen.deposit && kitchen.deposit.amountFen
+        ? '需支付定金 ' + formatPrice(kitchen.deposit.amountFen) + '，主人未接受会原路退回。'
+        : '提交后待主人确认，当前不收费。';
       const photoKinds = PHOTO_KINDS.filter(kind => !!kitchen.categoryPhotos[kind]).map(kind => ({
         id: kind,
         label: photoKindLabels[kind] || kind,
@@ -61,6 +65,7 @@ Page({
           ratingLabel: ratingText(kitchen.rating),
           cover: kitchen.photos[0] || kitchen.categoryPhotos.dish || kitchen.categoryPhotos.kitchen || '',
           capacityText: kitchen.capacity ? '最多接待 ' + kitchen.capacity + ' 人' : '',
+          depositText,
         },
         photoKinds,
         reviewList,
@@ -148,20 +153,27 @@ Page({
     try {
       await ensureLogin();
       if (!this.idemKey) this.idemKey = idempotencyKey();
-      await request('/api/mini/v1/bookings', {
-        method: 'POST',
-        auth: true,
-        data: {
-          kitchenId: kitchen.id,
-          slotId: selectedSlotId,
-          mode,
-          party,
-          idempotencyKey: this.idemKey,
-        },
-      });
+      const result = await request<{ booking: { id: string }; payment: { id: string } | null }>(
+        '/api/mini/v1/bookings',
+        {
+          method: 'POST',
+          auth: true,
+          data: {
+            kitchenId: kitchen.id,
+            slotId: selectedSlotId,
+            mode,
+            party,
+            idempotencyKey: this.idemKey,
+          },
+        }
+      );
       this.idemKey = '';
-      wx.showToast({ title: '已提交，待主人确认', icon: 'success' });
-      setTimeout(() => wx.redirectTo({ url: '/pages/trips/trips' }), 700);
+      if (result.payment && result.payment.id) {
+        wx.redirectTo({ url: '/pages/pay/pay?bookingId=' + encodeURIComponent(result.booking.id) });
+      } else {
+        wx.showToast({ title: '已提交，待主人确认', icon: 'success' });
+        setTimeout(() => wx.redirectTo({ url: '/pages/trips/trips' }), 700);
+      }
     } catch (error: any) {
       this.setData({ notice: error.message || '提交失败，请稍后重试。' });
     } finally {

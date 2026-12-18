@@ -13,6 +13,25 @@ export const modeLabels: Record<string, string> = {
   discuss: '与主人协商',
 };
 
+export const paymentLabels: Record<string, string> = {
+  none: '无需定金',
+  due: '待支付定金',
+  paid: '定金已托管',
+  closed: '支付已关闭',
+  refund_pending: '退款处理中',
+  refunded: '定金已退款',
+  partially_refunded: '部分退款',
+};
+
+export function countdown(deadline: string | null | undefined): string {
+  if (!deadline) return '';
+  const ms = Date.parse(deadline) - Date.now();
+  if (!Number.isFinite(ms) || ms <= 0) return '已超时';
+  const minutes = Math.floor(ms / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  return String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+}
+
 export const photoKindLabels: Record<string, string> = {
   kitchen: '厨房',
   surroundings: '环境',

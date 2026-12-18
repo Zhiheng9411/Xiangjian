@@ -58,7 +58,7 @@
         <text class="party-value">{{party}} 人</text>
         <button class="party-btn" size="mini" data-delta="1" bindtap="changeParty">＋</button>
       </view>
-      <view class="muted">提交后由主人确认是否可约，平台不收费，也不需要付款。</view>
+      <view class="muted">{{kitchen.depositText}}</view>
       <view wx:if="{{notice}}" class="notice">{{notice}}</view>
       <button class="btn submit" bindtap="submitBooking" loading="{{submitting}}" disabled="{{submitting}}">提交预约请求</button>
       <view class="muted center">想预约时才需要微信登录</view>

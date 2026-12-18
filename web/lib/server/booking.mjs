@@ -3,6 +3,7 @@ import {query,transaction} from './db.mjs';
 import {pendingLimit} from './rate-limit.mjs';
 import {HttpError} from './http.mjs';
 import {bookingTransition,calendarDate,publicSlot} from './booking-rules.mjs';
+import {closeExpiredDeposits,settleBookingPayment} from './payments.mjs';
 
 function identifier(value,label) {
   if(typeof value!=='string'||!/^[a-z0-9_-]{1,100}$/i.test(value)) throw new HttpError(400,label+'无效。');
@@ -15,7 +16,7 @@ function integer(value,min,max,label) {
 const now = "clock_timestamp() AT TIME ZONE 'Asia/Shanghai'";
 const slotTime = "(date_local+start_minute*INTERVAL '1 minute')";
 const slotFields = 'id,kitchen_id,date_local::text AS date,start_minute,capacity,reserved,active';
-const bookingFields = 'id,kitchen_id,slot_id,guest_id,mode,party,price_fen,status,idem_key';
+const bookingFields = 'id,kitchen_id,slot_id,guest_id,mode,party,price_fen,status,idem_key,deposit_amount_fen,paid_amount_fen,payment_status,pay_deadline';
 
 async function manages(actor,kitchenId,find=query) {
   if(actor.role==='admin') return true;
@@ -25,12 +26,19 @@ async function manages(actor,kitchenId,find=query) {
 
 // Materialise expiry on access. The existing booking trigger notifies both sides once.
 export async function expirePending(actor,bookingId=null,run=query){
-  await run(`UPDATE bookings b SET status='expired' FROM slots s
+  const expired=await run(`UPDATE bookings b SET status='expired' FROM slots s
     WHERE b.status='pending' AND s.id=b.slot_id AND ($3::text IS NULL OR b.id=$3)
     AND s.date_local+s.start_minute*interval '1 minute'<=${now}
     AND ($2::boolean OR b.guest_id=$1 OR EXISTS(
-      SELECT 1 FROM kitchen_members m WHERE m.kitchen_id=b.kitchen_id AND m.user_id=$1))`,
+      SELECT 1 FROM kitchen_members m WHERE m.kitchen_id=b.kitchen_id AND m.user_id=$1))
+    RETURNING b.id`,
     [actor.id,actor.role==='admin',bookingId]);
+  if(run===query){
+    for(const row of expired.rows||[]){
+      await settleBookingPayment(row.id,{to:'expired',from:'pending',manager:false})
+        .catch(error=>console.error('Xiangjian expired booking refund failed',row.id,error?.code||error?.name||'unknown'));
+    }
+  }
 }
 
 async function checkGuest(tx,kitchenId,guestId){
@@ -140,10 +148,14 @@ export async function updateBooking(actor,body) {
   const status=body?.status;
   if(!['confirmed','completed','rejected','cancelled'].includes(status)) throw new HttpError(400,'不支持的预约操作。');
   await expirePending(actor,id);
-  return transaction(async tx=>{
+  let previousStatus=null;
+  let wasManager=false;
+  const result=await transaction(async tx=>{
     const row=(await tx.query('SELECT '+bookingFields+' FROM bookings WHERE id=$1 FOR UPDATE',[id])).rows[0];
     if(!row) throw new HttpError(404,'找不到这条预约。');
     const manager=await manages(actor,row.kitchen_id,tx.query.bind(tx));
+    wasManager=manager;
+    previousStatus=row.status;
     if(!manager&&row.guest_id!==actor.id) throw new HttpError(404,'找不到这条预约。');
     if(row.status===status) {
       if(!manager&&status!=='cancelled') throw new HttpError(403,'不能执行这项预约操作。');
@@ -156,6 +168,9 @@ export async function updateBooking(actor,body) {
     }
     const effect=bookingTransition(row.status,status,manager);
     if(!effect) throw new HttpError(409,'当前状态不能执行该操作。');
+    if(effect==='reserve'&&row.deposit_amount_fen>0&&['due','closed'].includes(row.payment_status)){
+      throw new HttpError(409,'游客尚未完成定金支付，不能确认预约。');
+    }
     if(effect==='reserve') {
       await checkGuest(tx,row.kitchen_id,row.guest_id);
       const r=await tx.query('UPDATE slots SET reserved=reserved+$2 WHERE id=$1 AND active AND reserved+$2<=capacity AND '+slotTime+'>'+now
@@ -174,6 +189,11 @@ export async function updateBooking(actor,body) {
     await tx.query('UPDATE bookings SET status=$2 WHERE id=$1',[id,status]);
     return {id,status};
   });
+  if(previousStatus!==status){
+    await settleBookingPayment(id,{to:status,from:previousStatus,manager:wasManager})
+      .catch(error=>console.error('Xiangjian booking payment settlement failed',id,status,error?.code||error?.name||'unknown'));
+  }
+  return result;
 }
 
 export async function createReview(actor,body) {
@@ -194,12 +214,15 @@ export async function createReview(actor,body) {
 }
 
 export async function readTrips(actor,pages={}) {
+  await closeExpiredDeposits().catch(error=>console.error('Xiangjian deposit expiry failed',error?.code||error?.name||'unknown'));
   await expirePending(actor);
   const size=20;
   const offset=key=>(pageNumber(pages[key])-1)*size;
-  const select='SELECT b.id,b.status,b.mode,b.party,b.price_fen,k.title,k.slug,s.date_local::text AS date,s.start_minute,'
+  const select='SELECT b.id,b.status,b.mode,b.party,b.price_fen,b.deposit_amount_fen,b.paid_amount_fen,'
+    +'b.payment_status,b.pay_deadline,k.title,k.slug,s.date_local::text AS date,s.start_minute,'
     +' EXISTS (SELECT 1 FROM kitchen_members own WHERE own.kitchen_id=k.id AND own.user_id=b.guest_id) AS "selfVisit",'
-    +' EXISTS (SELECT 1 FROM reviews r WHERE r.booking_id=b.id) AS reviewed';
+    +' EXISTS (SELECT 1 FROM reviews r WHERE r.booking_id=b.id) AS reviewed,'
+    +' (SELECT u.display_name FROM users u WHERE u.id=b.guest_id) AS guest_name';
   const joins=' FROM bookings b JOIN kitchens k ON k.id=b.kitchen_id JOIN slots s ON s.id=b.slot_id';
   const active="b.status IN ('pending','confirmed')";
   const order=` ORDER BY (${active}) DESC,

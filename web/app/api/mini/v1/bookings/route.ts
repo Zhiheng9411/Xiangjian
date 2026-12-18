@@ -2,6 +2,7 @@ import {createBooking,readTrips,updateBooking} from '../../../../../lib/server/b
 import {jsonBody,HttpError} from '../../../../../lib/server/http.mjs';
 import {miniApi} from '../../../../../lib/server/mini-http.mjs';
 import {requireMiniActor} from '../../../../../lib/server/mini-auth.mjs';
+import {createDepositOrder,paymentsEnabled} from '../../../../../lib/server/payments.mjs';
 import {toMiniTrip} from '../../../../../lib/mini-contract.ts';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -20,7 +21,11 @@ export function POST(request: Request) {
     const booking=await createBooking(actor,{
       kitchenId:input.kitchenId,slotId:input.slotId,mode:input.mode,party:input.party,idempotencyKey:input.idempotencyKey,
     });
-    return {booking};
+    let payment=null;
+    if(paymentsEnabled()&&booking.status==='pending'){
+      payment=await createDepositOrder(booking.id);
+    }
+    return {booking,payment};
   });
 }
 export function PATCH(request: Request) {

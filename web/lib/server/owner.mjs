@@ -3,7 +3,7 @@ import { query, transaction } from './db.mjs';
 import { chargeUpload } from './rate-limit.mjs';
 import { HttpError } from './http.mjs';
 import { validKitchen, missingMedia, validKind, validModes, validPoint, validEmail, prepareImage } from './owner-rules.mjs';
-const fields='id,slug,title,area,province,intro,price_fen,capacity,modes,status,rejection_note,updated_at,public_lng,public_lat,public_crs';
+const fields='id,slug,title,area,province,intro,price_fen,capacity,modes,status,rejection_note,updated_at,public_lng,public_lat,public_crs,deposit_mode,deposit_value';
 const field = fields.split(',').map(x=>'k.'+x).join(',');
 const editable = new Set(['draft','rejected']);
 const locked=()=>new HttpError(409,'该厨房当前不能编辑。已发布项需先下架才能修改。');

@@ -1,0 +1,45 @@
+<view class="container">
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+
+  <view wx:if="{{needLogin}}" class="card empty-card">
+    <view class="title">主人经营入口</view>
+    <view class="muted">请先使用微信登录。仅厨房成员可以看到收到的预约。</view>
+    <button class="btn login-btn" bindtap="login">微信登录</button>
+  </view>
+
+  <block wx:else>
+    <view class="page-head">
+      <view class="title">预约处理</view>
+      <view class="muted">确认、拒绝、完成或取消预约</view>
+    </view>
+
+    <view wx:if="{{items.length === 0 && !loading}}" class="empty">暂时没有需要处理的预约。</view>
+
+    <view wx:for="{{items}}" wx:key="id" class="card booking-card">
+      <view class="head-row">
+        <text class="title">{{item.guestName}}</text>
+        <text class="status status-{{item.status}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="line">{{item.kitchen.title}} · {{item.slotText}}</view>
+      <view class="muted">{{item.party}} 人 · {{item.modeLabel}} · 参考价 {{item.priceText}}</view>
+      <view wx:if="{{item.paymentLabel}}" class="payment payment-{{item.paymentStatus}}">{{item.paymentLabel}}</view>
+
+      <view class="actions">
+        <button wx:if="{{item.canConfirm}}" class="btn small-btn primary" size="mini"
+          data-id="{{item.id}}" data-status="confirmed" bindtap="act"
+          loading="{{actioning === item.id + ':confirmed'}}">确认</button>
+        <button wx:if="{{item.canReject}}" class="btn btn-secondary small-btn" size="mini"
+          data-id="{{item.id}}" data-status="rejected" bindtap="act"
+          loading="{{actioning === item.id + ':rejected'}}">拒绝</button>
+        <button wx:if="{{item.canComplete}}" class="btn small-btn primary" size="mini"
+          data-id="{{item.id}}" data-status="completed" bindtap="act"
+          loading="{{actioning === item.id + ':completed'}}">完成</button>
+        <button wx:if="{{item.canCancel}}" class="btn btn-secondary small-btn" size="mini"
+          data-id="{{item.id}}" data-status="cancelled" bindtap="act"
+          loading="{{actioning === item.id + ':cancelled'}}">取消</button>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty">正在加载…</view>
+  </block>
+</view>

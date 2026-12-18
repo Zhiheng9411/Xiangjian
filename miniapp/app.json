@@ -3,7 +3,9 @@
     "pages/index/index",
     "pages/kitchen/kitchen",
     "pages/trips/trips",
-    "pages/review/review"
+    "pages/review/review",
+    "pages/pay/pay",
+    "pages/host/host"
   ],
   "window": {
     "navigationBarTitleText": "乡间一餐",

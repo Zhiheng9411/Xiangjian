@@ -41,18 +41,42 @@ export function toMiniKitchen(item: Kitchen, origin: string, detail = false) {
   };
 }
 
+const isoTime = (value: unknown): string | null => {
+  if (!value) return null;
+  const date = value instanceof Date ? value : new Date(String(value));
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+};
+
 export function toMiniTrip(row: Record<string, any>) {
   const active = row.status === 'pending' || row.status === 'confirmed';
+  const paymentStatus = typeof row.payment_status === 'string' ? row.payment_status : 'none';
   return {
     id: row.id,
     status: row.status,
     mode: row.mode,
     party: row.party,
     priceFen: row.price_fen,
+    depositFen: Number(row.deposit_amount_fen || 0),
+    paidFen: Number(row.paid_amount_fen || 0),
+    paymentStatus,
+    payDeadline: isoTime(row.pay_deadline),
     kitchen: {title: row.title, slug: row.slug},
     slot: {date: row.date, minute: row.start_minute},
     reviewed: !!row.reviewed,
     canCancel: active,
+    canPay: active && paymentStatus === 'due',
     canReview: row.status === 'completed' && !row.reviewed,
+  };
+}
+
+export function toMiniHostTrip(row: Record<string, any>) {
+  const trip = toMiniTrip(row);
+  const actions: string[] = [];
+  if (row.status === 'pending') actions.push('confirmed', 'rejected');
+  if (row.status === 'confirmed') actions.push('completed', 'cancelled');
+  return {
+    ...trip,
+    guestName: typeof row.guest_name === 'string' ? row.guest_name : '微信游客',
+    actions,
   };
 }

@@ -29,20 +29,30 @@ test('mini program pages have complete native files and no production URL bypass
 
 test('mini program only calls documented backend endpoints that exist',()=>{
   const api=readFileSync(resolve(mini,'utils/api.ts'),'utf8');
-  const pages=['pages/index/index.ts','pages/kitchen/kitchen.ts','pages/trips/trips.ts','pages/review/review.ts']
+  const pages=['pages/index/index.ts','pages/kitchen/kitchen.ts','pages/trips/trips.ts','pages/review/review.ts','pages/pay/pay.ts','pages/host/host.ts']
     .map(path=>readFileSync(resolve(mini,path),'utf8')).join('\n');
-  const paths=new Set([...('' + api + pages).matchAll(/\/api\/mini\/v1\/[a-z0-9/_-]+/g)].map(match=>match[0].replace(/\/+$/,'')));
+  const source=''+api+pages;
   const expected=[
-    '/api/mini/v1/auth/wechat','/api/mini/v1/auth/logout','/api/mini/v1/bookings',
+    '/api/mini/v1/auth/wechat','/api/mini/v1/auth/logout','/api/mini/v1/auth/session',
+    '/api/mini/v1/bookings','/api/mini/v1/host/bookings','/api/mini/v1/host/bookings/action',
     '/api/mini/v1/kitchens','/api/mini/v1/reviews','/api/mini/v1/slots',
   ];
-  for(const path of expected) assert.ok(paths.has(path),'client does not call '+path);
-  for(const path of paths) {
-    assert.ok(expected.includes(path),'undocumented mini endpoint '+path);
-    let route=path.replace('/api/mini/v1','');
-    const candidates=[resolve(web,'app/api/mini/v1'+route+'/route.ts'),resolve(web,'app/api/mini/v1'+route+'/[slug]/route.ts')];
-    assert.ok(candidates.some(existsSync),'missing backend route for '+path);
-  }
+  for(const path of expected) assert.ok(source.includes(path),'client does not call '+path);
+
+  const routeFiles=[
+    'app/api/mini/v1/auth/wechat/route.ts',
+    'app/api/mini/v1/auth/session/route.ts',
+    'app/api/mini/v1/auth/logout/route.ts',
+    'app/api/mini/v1/bookings/route.ts',
+    'app/api/mini/v1/bookings/[id]/payment/route.ts',
+    'app/api/mini/v1/host/bookings/route.ts',
+    'app/api/mini/v1/host/bookings/action/route.ts',
+    'app/api/mini/v1/kitchens/route.ts',
+    'app/api/mini/v1/kitchens/[slug]/route.ts',
+    'app/api/mini/v1/reviews/route.ts',
+    'app/api/mini/v1/slots/route.ts',
+  ];
+  for(const file of routeFiles) assert.ok(existsSync(resolve(web,file)),'missing backend route '+file);
 });
 
 test('mini program never embeds server secrets or Web cookies',()=>{

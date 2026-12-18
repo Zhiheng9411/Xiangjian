@@ -1,0 +1,38 @@
+.page-head {
+  margin: 8rpx 0 20rpx;
+}
+.booking-card {
+  margin-bottom: 20rpx;
+}
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+.line {
+  margin: 10rpx 0 4rpx;
+}
+.payment {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+}
+.payment-paid {
+  color: #176b43;
+}
+.payment-due {
+  color: #9a5a12;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+.small-btn {
+  margin: 0;
+}
+.primary {
+  color: #fff;
+  background: #2f7d57;
+}
