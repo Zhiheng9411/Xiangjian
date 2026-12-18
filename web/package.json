@@ -1,6 +1,6 @@
 {
   "name": "xiangjian-web",
-  "version": "0.45.0-rc.2",
+  "version": "0.46.0-rc.1",
   "private": true,
   "type": "module",
   "engines": {

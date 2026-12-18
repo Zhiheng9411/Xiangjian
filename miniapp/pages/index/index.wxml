@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="hero card">
+    <view class="hero-title">到乡间吃顿家常饭</view>
+    <view class="muted">去一户人家，跟主人备菜、做饭、坐一桌。</view>
+    <view class="search-row">
+      <input class="search-input" value="{{q}}" placeholder="搜厨房、地区或拿手菜" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+      <button class="search-btn" size="mini" bindtap="onSearch">搜索</button>
+    </view>
+    <view class="links">
+      <text class="link" bindtap="openTrips">我的预约</text>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+
+  <view wx:if="{{items.length === 0 && !loading && !error}}" class="empty">
+    <view>还没有审核上线的厨房。</view>
+    <view class="muted">试点阶段只展示运营确认过的受邀厨房。</view>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="kitchen-card card" data-slug="{{item.slug}}" bindtap="openKitchen">
+    <image wx:if="{{item.cover}}" class="kitchen-cover" src="{{item.cover}}" mode="aspectFill" lazy-load="true" />
+    <view wx:else class="kitchen-cover kitchen-cover-empty">照片准备中</view>
+    <view class="kitchen-body">
+      <view class="kitchen-head">
+        <text class="title">{{item.title}}</text>
+        <text class="price">{{item.priceText}}</text>
+      </view>
+      <view class="muted">{{item.area}} · {{item.activity}}</view>
+      <view class="kitchen-intro">{{item.intro}}</view>
+      <view class="kitchen-meta">
+        <text class="tag">{{item.ratingLabel}}</text>
+        <text wx:if="{{item.modesText}}" class="tag">{{item.modesText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在加载…</view>
+  <view wx:if="{{!loading && items.length > 0 && !more}}" class="empty muted">已经到底了</view>
+</view>

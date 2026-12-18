@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-const files=[['001','001_business_baseline.sql'],['002','002_booking_messages.sql'],['003','003_email_actions.sql'],['004','004_write_limits.sql'],['005','005_booking_expiry.sql']];
+const files=[['001','001_business_baseline.sql'],['002','002_booking_messages.sql'],['003','003_email_actions.sql'],['004','004_write_limits.sql'],['005','005_booking_expiry.sql'],['006','006_miniapp.sql']];
 export const loadMigrations=()=>Promise.all(files.map(async ([version,file])=>({
   version,sql:await readFile(resolve('db/migrations',file),'utf8')
 })));

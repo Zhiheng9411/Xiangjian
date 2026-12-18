@@ -9,3 +9,6 @@ Thumbs.db
 /xiangjian-v*-review.zip
 /xiangjian-v*-standalone.html
 xiangjian-host-backup*.json
+miniapp/project.private.config.json
+miniapp/node_modules/
+miniapp/miniprogram_npm/

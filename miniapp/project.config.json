@@ -1,0 +1,17 @@
+{
+  "description": "乡间一餐微信小程序游客端",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "xiangjian-miniapp",
+  "libVersion": "3.6.0",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "useCompilerPlugins": ["typescript"]
+  },
+  "condition": {}
+}

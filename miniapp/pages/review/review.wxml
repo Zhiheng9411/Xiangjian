@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">这次到访怎么样？</view>
+    <view class="score-row">
+      <view wx:for="{{scores}}" wx:key="*this" class="score-chip {{score === item ? 'score-active' : ''}}" data-score="{{item}}" bindtap="chooseScore">
+        {{item}} 分
+      </view>
+    </view>
+    <textarea class="note" value="{{note}}" placeholder="说说这顿饭、厨房和主人的接待，1–600 字。" maxlength="600" bindinput="onNoteInput" auto-height="true" />
+    <view class="muted">{{note.length}} / 600</view>
+    <view wx:if="{{error}}" class="error-box note-error">{{error}}</view>
+    <button class="btn submit" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">发布评价</button>
+    <view class="muted center">只有真实完成的预约可以评价一次，主人可以回复。</view>
+  </view>
+</view>

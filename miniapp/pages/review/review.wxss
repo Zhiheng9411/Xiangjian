@@ -1,0 +1,54 @@
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E3D34;
+  margin-bottom: 20rpx;
+}
+
+.score-row {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.score-chip {
+  flex: 1;
+  margin-right: 12rpx;
+  padding: 14rpx 0;
+  text-align: center;
+  border-radius: 12rpx;
+  border: 2rpx solid #CBD5CF;
+}
+
+.score-chip:last-child {
+  margin-right: 0;
+}
+
+.score-active {
+  background: #1E3D34;
+  border-color: #1E3D34;
+  color: #FFFFFF;
+}
+
+.note {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 220rpx;
+  padding: 20rpx;
+  border-radius: 14rpx;
+  background: #F4F5F7;
+  margin-bottom: 8rpx;
+  font-size: 28rpx;
+}
+
+.note-error {
+  margin-top: 16rpx;
+}
+
+.submit {
+  margin-top: 24rpx;
+}
+
+.center {
+  text-align: center;
+  margin-top: 12rpx;
+}

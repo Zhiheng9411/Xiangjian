@@ -1,6 +1,6 @@
 # 乡间一餐微信小程序：首发范围与试点计划
 
-状态：产品计划，未注册、未开发、未提审。基线为已推送的 Web 业务版（483beff），不是另建一套厨房和预约数据。技术迁移见 [小程序代码迁移计划](WECHAT-MINIPROGRAM-MIGRATION.md)。
+状态：产品计划。游客端已按 0.46.0-rc.1 完成离线代码与本地接口联调，未注册正式 AppID、未在微信开发者工具或真机验收、未提审、未部署。基线为已推送的 Web 业务版，不另建一套厨房和预约数据。技术迁移见 [小程序代码迁移计划](WECHAT-MINIPROGRAM-MIGRATION.md)，接口见 [小程序 API 契约](MINIAPP-API.md)，源码在 [miniapp/](../miniapp/README.md)。
 
 ## 首发做什么
 

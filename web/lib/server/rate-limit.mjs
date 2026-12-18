@@ -47,6 +47,9 @@ export function ratePolicy(request){
   path=path.replace(/\/+$/,'').toLowerCase();
   if(path.endsWith('/auth/logout'))return null;
   if(/^\/api\/auth\/integrations\/wechat\/(?:start|callback)(?:\/|$)/.test(path))return policies.oauth;
+  if(path==='/api/mini/v1/auth/wechat')return policies.oauth;
+  if(path==='/api/mini/v1/bookings')return policies.booking;
+  if(path==='/api/mini/v1/reviews')return policies.candidateReview;
   if(/^\/api\/(?:map|maps|amap|geo)(?:\/|$)/.test(path)&&request.method!=='HEAD'&&request.method!=='OPTIONS')return policies.maps;
   if(harmless.has(request.method))return null;
   if(path==='/api/auth/register')return policies.register;

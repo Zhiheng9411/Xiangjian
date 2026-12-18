@@ -1,6 +1,6 @@
 # 微信小程序代码迁移与复用计划
 
-状态：技术计划，不改现有 Web 或数据库。已验的 Web 分支基线 483beff 使用 Next.js App Router、PostgreSQL（pg + SQL）和版本化迁移。小程序首发范围见 [产品与试点计划](WECHAT-MINIPROGRAM-PLAN.md)。
+状态：技术计划已按 0.46.0-rc.1 落地 M0–M2 的离线代码与本地验证，未部署、未在微信开发者工具或真机验收。不改现有 Web 或数据库既有规则，迁移 `006_miniapp.sql` 只新增小程序身份与会话表。小程序首发范围见 [产品与试点计划](WECHAT-MINIPROGRAM-PLAN.md)，接口契约见 [小程序 API 契约](MINIAPP-API.md)。
 
 ## 技术选择
 

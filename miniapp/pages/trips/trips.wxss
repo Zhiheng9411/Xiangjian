@@ -1,0 +1,71 @@
+.empty-card {
+  text-align: center;
+  padding: 48rpx 32rpx;
+}
+
+.login-btn {
+  margin: 32rpx 0 16rpx;
+}
+
+.empty-btn {
+  margin-top: 24rpx;
+}
+
+.trip-card {
+  padding: 24rpx;
+}
+
+.trip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.status {
+  font-size: 24rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: #E8F0EC;
+  color: #1E3D34;
+  white-space: nowrap;
+  margin-left: 16rpx;
+}
+
+.status-pending {
+  background: #FDF3E1;
+  color: #8A5A12;
+}
+
+.status-cancelled,
+.status-rejected,
+.status-expired {
+  background: #EEF1EF;
+  color: #66736D;
+}
+
+.trip-line {
+  margin: 12rpx 0 6rpx;
+}
+
+.trip-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.small-btn {
+  width: auto;
+  padding: 12rpx 24rpx;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.logout-row {
+  margin-top: 32rpx;
+  text-align: center;
+}
+
+.link {
+  color: #A94B32;
+  font-size: 26rpx;
+}

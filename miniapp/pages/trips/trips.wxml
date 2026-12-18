@@ -1,0 +1,37 @@
+<view class="container">
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+
+  <view wx:if="{{needLogin}}" class="card empty-card">
+    <view class="title">登录后查看预约</view>
+    <view class="muted">只有预约时才需要微信登录，浏览厨房无需授权。</view>
+    <button class="btn login-btn" bindtap="login">微信登录</button>
+    <button class="btn btn-secondary" bindtap="openIndex">先去看看厨房</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{items.length === 0 && !loading}}" class="empty">
+      <view>还没有预约。</view>
+      <button class="btn btn-secondary empty-btn" bindtap="openIndex">去找一家厨房</button>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="id" class="card trip-card">
+      <view class="trip-head">
+        <text class="title" data-slug="{{item.kitchen.slug}}" bindtap="openKitchen">{{item.kitchen.title}}</text>
+        <text class="status status-{{item.status}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="trip-line">{{item.slotText}} · {{item.party}} 人 · {{item.modeLabel}}</view>
+      <view class="muted">参考价 {{item.priceText}}，平台不收费。</view>
+      <view class="trip-actions">
+        <button wx:if="{{item.canCancel}}" class="btn btn-secondary small-btn" size="mini" data-id="{{item.id}}" bindtap="cancelTrip" loading="{{actioning === item.id}}" disabled="{{actioning !== ''}}">取消预约</button>
+        <button wx:if="{{item.canReview}}" class="btn small-btn" size="mini" data-id="{{item.id}}" bindtap="openReview">评价这次到访</button>
+        <text wx:if="{{item.reviewed}}" class="muted">已评价</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty">正在加载…</view>
+    <view wx:if="{{!loading && items.length > 0 && !more}}" class="empty muted">已经到底了</view>
+    <view class="logout-row">
+      <text class="link" bindtap="doLogout">退出登录</text>
+    </view>
+  </block>
+</view>

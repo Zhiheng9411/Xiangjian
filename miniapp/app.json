@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/kitchen/kitchen",
+    "pages/trips/trips",
+    "pages/review/review"
+  ],
+  "window": {
+    "navigationBarTitleText": "乡间一餐",
+    "navigationBarBackgroundColor": "#F4F5F7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F5F7",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
