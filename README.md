@@ -2,13 +2,19 @@
 
 连接游客与真实乡村家庭厨房：到主人家做客，不做逐菜点单。
 
-## 真实业务版 · 0.45.0-rc.2
+## 真实业务版 · 0.50.0-rc.1
 
-游客端、主人端和管理员端共用同一套 Next.js 应用和数据库。前端用 React、TypeScript 和原生 CSS；服务端用 Node.js Route Handlers 和 PostgreSQL（pg + 版本化 SQL）。PGlite 只用于本机单进程联调。
+游客端、主人端和管理员端共用同一套 Next.js 应用和数据库。前端用 React、TypeScript 和原生 CSS；服务端用 Node.js Route Handlers 和 PostgreSQL（pg + 版本化 SQL）。PGlite 只用于本机单进程联调。`miniapp/` 是原生微信小程序，通过 `/api/mini/v1` 复用同一套业务规则。
 
-已实现独立厨房详情、发布审核、五类照片、主人认领、开放档期、预约确认与防超订、取消、完单评价、收藏、站内通知、预约留言和接待报表。支付及退款不在本期；示例厨房不会混入真实目录。
+已实现独立厨房详情、发布审核、五类照片、主人认领、开放档期、预约确认与防超订、取消、完单评价、收藏、站内通知、预约留言和接待报表。示例厨房不会混入真实目录。
 
-升级已有 PostgreSQL 前先备份。停止旧版服务后，在 `web/` 使用目标库执行 `npm run db:migrate`，再启动新版。PGlite 单进程连接时自动迁移。见[迁移、过期规则与账号配额](docs/BUSINESS-BACKEND.md#预约过期与账号配额)。
+0.46.0 起新增小程序游客端：找厨房、详情、微信登录后预约、我的预约与评价。0.50.0 起新增：
+
+- **预付定金与模拟担保账本**：厨房可配置“不收定金 / 固定金额 / 比例”（默认 30%），游客先付定金、主人再确认；未支付超时只关单不退款，已付款按拒绝/取消/过期规则退款，完单记录 10% 平台佣金和主人可结算金额。支付默认关闭（`XJ_PAYMENT_ENABLED=1` 启用），当前只有 mock 渠道和记账，未接微信支付、真实退款、分账或提现。
+- **小程序主人经营**：厨房成员在“我的预约”看到经营入口，可确认、拒绝、完成、取消预约；留言、上传、档期编辑和报表仍在 Web。
+- **Web 管理员统计**：`/admin/stats` 展示平台预约、定金、退款、托管余额、佣金和可结算金额。
+
+升级已有 PostgreSQL 前先备份。停止旧版服务后，在 `web/` 使用目标库执行 `npm run db:migrate`（当前迁移至 `007_payments.sql`），再启动新版。PGlite 单进程连接时自动迁移。见[迁移、过期规则与账号配额](docs/BUSINESS-BACKEND.md#预约过期与账号配额)。
 
 ### Windows 本机运行
 
@@ -24,6 +30,10 @@ npm run start -- --port 3001
 
 打开 http://127.0.0.1:3001 。空目录是正常的：先按[后台启动与联调指南](docs/BUSINESS-BACKEND.md)建立管理员，提交并发布厨房，就能用另一账号预订。本机数据库不要上传到 Git。正式 PostgreSQL 使用独立 DATABASE_URL 和 npm run db:migrate，不共享本机 PGlite 数据。
 
+小程序联调：用微信开发者工具导入 `miniapp/`，API 地址在 `miniapp/utils/config.ts`（默认 `http://127.0.0.1:3000`，需与实际服务端口一致）。微信登录需要服务端配置 `XJ_MINI_APPID` / `XJ_MINI_SECRET`；未配置时匿名浏览可用，登录接口返回 503。
+
+- [小程序 API 契约与支付规则](docs/MINIAPP-API.md)
+- [0.50.0 支付、主人端与管理员统计设计](docs/superpowers/specs/2026-12-18-0.50-payments-host-admin-design.md)
 - [公网配置预检与云部署边界](docs/PUBLIC-CANDIDATE-RUNBOOK.md)
 - [安全、隐私与抗滥用上线清单](docs/SECURITY-PRIVACY-ROADMAP.md)
 - [四川六家测试版与上线备选](docs/PILOT-RELEASE-OPTIONS.md)
